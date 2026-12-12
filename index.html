@@ -46,31 +46,52 @@ $("scan").onclick=async()=>{show("reader");try{if(!qr)qr=new Html5Qrcode("reader
 $("lookup").onclick=async()=>{
 let code=$("pbar").value.trim();
 if(!code)return notice("Inserisci o scansiona prima il barcode.",true);
-if(!/^[0-9]{8,14}$/.test(code))return notice("Il barcode deve contenere da 8 a 14 cifre.",true);
-let googleTab=window.open("about:blank","_blank");
-notice("Ricerca del prodotto nei cataloghi…");
-const bases=["https://world.openfoodfacts.org","https://world.openproductsfacts.org","https://world.openbeautyfacts.org","https://world.openpetfoodfacts.org"];
+if(!/^[0-9]{8,14}$/.test(code))return notice("Barcode non valido.",true);
+
+let old=document.getElementById("googlelookup");
+if(old)old.remove();
+
+notice("Ricerca nei cataloghi in corso...");
+const bases=[
+"https://world.openfoodfacts.org",
+"https://world.openproductsfacts.org",
+"https://world.openbeautyfacts.org",
+"https://world.openpetfoodfacts.org"
+];
+
 let found=null;
+
 for(const base of bases){
 try{
 let r=await fetch(base+"/api/v2/product/"+encodeURIComponent(code)+".json?fields=product_name,product_name_it,product_name_en,brands,quantity");
 if(!r.ok)continue;
 let j=await r.json();
-if(j.status===1&&j.product){found=j.product;break}
+if(j.status===1&&j.product){
+found=j.product;
+break;
+}
 }catch(e){}
 }
+
 if(found){
-if(googleTab)googleTab.close();
 let name=found.product_name_it||found.product_name||found.product_name_en||"";
 if(name){
 $("pname").value=name;
-notice("Prodotto trovato"+(found.brands?" · "+found.brands:"")+". Controlla il nome e salva.");
+notice("Prodotto trovato: "+name+". Controlla e salva.");
 return;
 }
 }
-let googleUrl="https://www.google.com/search?q="+encodeURIComponent('"'+code+'" barcode prodotto');
-if(googleTab)googleTab.location.href=googleUrl;
-notice("Nessuna corrispondenza nei cataloghi. Ho aperto Google per cercare il barcode. Inserisci manualmente il nome trovato.",true);
+
+let link=document.createElement("a");
+link.id="googlelookup";
+link.href="https://www.google.com/search?q="+encodeURIComponent('"'+code+'"');
+link.target="_blank";
+link.rel="noopener noreferrer";
+link.textContent="🔎 Cerca questo barcode su Google";
+link.style.cssText="display:inline-block;margin:10px;padding:12px;background:#2563eb;color:white;border-radius:8px;text-decoration:none;font-weight:bold";
+$("lookup").insertAdjacentElement("afterend",link);
+
+notice("Prodotto non trovato nei cataloghi. Puoi cercarlo su Google con il pulsante qui sotto.",true);
 };
 db.auth.getSession().then(({data})=>{if(data.session)start()});
 })();
