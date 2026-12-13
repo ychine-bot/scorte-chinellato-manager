@@ -238,3 +238,731 @@ th{font-size:12px;color:#607168;text-transform:uppercase}
 </section>
 </section>
 </main>
+<script>
+const URL="https://jiumbvwehwacscoirqyq.supabase.co";
+const KEY="sb_publishable_bA7KqDqDv1bRsO8jdEkn4w_KG_kZGm-";
+const db=window.supabase.createClient(URL,KEY);
+
+let user=null,profile=null,products=[],cats=[],moves=[];
+let qr=null,startPromise=null,startedUserId=null;
+
+const $=id=>document.getElementById(id);
+const show=(id,on)=>{if($(id))$(id).classList.toggle("hidden",!on)};
+const admin=()=>profile?.role==="admin";
+
+function esc(v){
+ return String(v??"").replace(/[&<>"']/g,c=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[c]));
+}
+function notice(msg,error=false){
+ const el=$("notice");
+ if(!el)return;
+ el.textContent=msg;
+ el.className=error?"notice error":"notice success";
+ el.classList.remove("hidden");
+ setTimeout(()=>el.classList.add("hidden"),4500);
+}
+function loginNotice(msg,error=false){
+ const el=$("login-notice");
+ if(!el)return;
+ el.textContent=msg;
+ el.className=error?"notice error":"notice success";
+ el.classList.remove("hidden");
+}
+function tab(name){
+ document.querySelectorAll("[data-tab]").forEach(x=>{
+  x.classList.toggle("active",x.dataset.tab===name);
+ });
+ document.querySelectorAll(".tab-panel").forEach(x=>{
+  x.classList.toggle("hidden",x.id!=="tab-"+name);
+ });
+ if(name==="admin"&&!admin())name="home";
+}
+
+const themes=["verde","blu","rosso","viola","arancio","scuro"];
+function applyTheme(name){
+ if(!themes.includes(name))name="verde";
+ document.documentElement.dataset.theme=name;
+ localStorage.setItem("scorte-theme",name);
+ if($("theme"))$("theme").value=name;
+}
+applyTheme(localStorage.getItem("scorte-theme")||"verde");
+$("theme")?.addEventListener("change",e=>applyTheme(e.target.value));
+
+$("loginform")?.addEventListener("submit",async e=>{
+ e.preventDefault();
+ const email=$("email").value.trim();
+ const password=$("password").value;
+ loginNotice("Accesso in corso...");
+ const {error}=await db.auth.signInWithPassword({email,password});
+ if(error)loginNotice(error.message,true);
+});
+$("logout")?.addEventListener("click",async()=>{
+ await db.auth.signOut();
+});
+$("forgot")?.addEventListener("click",async()=>{
+ const email=$("email").value.trim();
+ if(!email)return loginNotice("Inserisci prima la tua email.",true);
+ const {error}=await db.auth.resetPasswordForEmail(email,{
+  redirectTo:location.href
+ });
+ loginNotice(error?error.message:"Se l'indirizzo è registrato, riceverai le istruzioni per reimpostare la password.",!!error);
+});
+$("setpass")?.addEventListener("submit",async e=>{
+ e.preventDefault();
+ const password=$("new-password").value;
+ if(password.length<8)return loginNotice("Usa almeno 8 caratteri.",true);
+ const {error}=await db.auth.updateUser({password});
+ if(error)return loginNotice(error.message,true);
+ history.replaceState(null,"",location.pathname);
+ show("setpass",false);
+ show("loginform",true);
+ loginNotice("Password aggiornata. Ora puoi accedere.");
+});
+
+document.querySelectorAll("[data-tab]").forEach(el=>{
+ el.addEventListener("click",()=>tab(el.dataset.tab));
+});
+
+db.auth.onAuthStateChange((event,session)=>{
+ user=session?.user||null;
+
+ if(event==="PASSWORD_RECOVERY"||location.hash.includes("type=invite")){
+  show("loginform",false);
+  show("setpass",true);
+ }
+
+ if(user){
+  const id=user.id;
+  setTimeout(()=>{
+   if(!user||user.id!==id||startedUserId===id||startPromise)return;
+   startedUserId=id;
+   startPromise=start()
+    .catch(err=>loginNotice(err.message||"Errore durante l'accesso.",true))
+    .finally(()=>{startPromise=null;});
+  },0);
+ }else{
+  startedUserId=null;
+  startPromise=null;
+  profile=null;
+  show("app",false);
+  show("userbar",false);
+  show("themebox",false);
+  show("loginform",true);
+  show("setpass",false);
+ }
+});
+
+async function start(){
+ const current=user;
+ if(!current)return;
+
+ const {data,error}=await db.from("profiles")
+  .select("*").eq("id",current.id).maybeSingle();
+
+ if(error)throw error;
+ if(!user||user.id!==current.id)return;
+
+ if(!data||!data.active){
+  await db.auth.signOut();
+  loginNotice("Account non attivo. Contatta l'amministratore.",true);
+  return;
+ }
+
+ profile=data;
+ show("loginform",false);
+ show("setpass",false);
+ show("app",true);
+ show("userbar",true);
+ show("themebox",true);
+
+ if($("user-email"))$("user-email").textContent=current.email||"";
+ if($("user-role"))$("user-role").textContent=profile.role==="admin"?"Amministratore":"Gestore";
+ show("admin-tab",admin());
+
+ await refresh();
+}
+
+async function refresh(){
+ const [c,p,m]=await Promise.all([
+  db.from("categories").select("*").order("name"),
+  db.from("products").select("*,categories(name)").order("name"),
+  db.from("movements").select("*,products(name)").order("created_at",{ascending:false}).limit(150)
+ ]);
+
+ if(c.error)throw c.error;
+ if(p.error)throw p.error;
+ if(m.error)throw m.error;
+
+ cats=c.data||[];
+ products=p.data||[];
+ moves=m.data||[];
+
+ render();
+ if(admin())await loadUsers();
+}
+
+function moneyOrNumber(n){
+ return Number(n||0).toLocaleString("it-IT");
+}
+function productName(id){
+ return products.find(p=>p.id===id)?.name||"Prodotto eliminato";
+}
+function unitName(p){
+ return p?.unit||"pz";
+}
+function lowProducts(){
+ return products.filter(p=>Number(p.quantity||0)<=Number(p.min_quantity||0));
+}
+
+function render(){
+ const total=$("total-products");
+ if(total)total.textContent=products.length;
+
+ const low=$("low-count");
+ if(low)low.textContent=lowProducts().length;
+
+ const stock=$("total-stock");
+ if(stock)stock.textContent=products.reduce((s,p)=>s+Number(p.quantity||0),0);
+
+ const lowBox=$("low-list");
+ if(lowBox){
+  lowBox.innerHTML=lowProducts().length
+   ?lowProducts().map(p=>`
+    <div class="list-row">
+     <strong>${esc(p.name)}</strong>
+     <span>${moneyOrNumber(p.quantity)} ${esc(unitName(p))}</span>
+    </div>`).join("")
+   :"<p>Nessun prodotto sotto scorta minima.</p>";
+ }
+
+ renderInventory();
+ renderMovementSelect();
+ renderCategories();
+ renderHistory();
+ renderBuyList();
+}
+
+function renderInventory(){
+ const box=$("inventory-list");
+ if(!box)return;
+
+ const q=($("inventory-search")?.value||"").trim().toLowerCase();
+ const filtered=products.filter(p=>
+  !q||[p.name,p.brand,p.barcode,p.categories?.name]
+   .some(v=>String(v||"").toLowerCase().includes(q))
+ );
+
+ box.innerHTML=filtered.length?filtered.map(p=>`
+  <div class="product-row">
+   <div class="product-info">
+    ${p.image_url?`<img class="product-thumb" src="${esc(safeImageUrl(p.image_url))}" alt="">`:""}
+    <div>
+     <strong>${esc(p.name)}</strong>
+     <small>${esc(p.brand||"")} ${p.categories?.name?"· "+esc(p.categories.name):""}</small>
+     <small>Codice: ${esc(p.barcode||"—")}</small>
+    </div>
+   </div>
+   <div class="product-stock">
+    <strong>${moneyOrNumber(p.quantity)} ${esc(unitName(p))}</strong>
+    <small>Minimo: ${moneyOrNumber(p.min_quantity)}</small>
+   </div>
+   <button type="button" class="secondary" onclick="editProduct('${p.id}')">Modifica</button>
+  </div>
+ `).join(""):"<p>Nessun prodotto trovato.</p>";
+}
+
+function safeImageUrl(value){
+ try{
+  const u=new URL(value,location.href);
+  return ["https:","http:"].includes(u.protocol)?u.href:"";
+ }catch{return "";}
+}
+
+$("inventory-search")?.addEventListener("input",renderInventory);
+
+function renderMovementSelect(){
+ const select=$("movement-product");
+ if(!select)return;
+ const old=select.value;
+ select.innerHTML='<option value="">Seleziona prodotto</option>'+
+  products.map(p=>`<option value="${p.id}">${esc(p.name)} — ${moneyOrNumber(p.quantity)} ${esc(unitName(p))}</option>`).join("");
+ if(products.some(p=>p.id===old))select.value=old;
+}
+
+function renderCategories(){
+ const box=$("category-list");
+ if(!box)return;
+
+ box.innerHTML=cats.length?cats.map(c=>`
+  <div class="list-row">
+   <span>${esc(c.name)}</span>
+   <button type="button" class="secondary" onclick="renameCategory('${c.id}')">Rinomina</button>
+  </div>
+ `).join(""):"<p>Nessuna categoria.</p>";
+
+ const select=$("product-category");
+ if(select){
+  const old=select.value;
+  select.innerHTML='<option value="">Senza categoria</option>'+
+   cats.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join("");
+  if(cats.some(c=>c.id===old))select.value=old;
+ }
+}
+
+function renderHistory(){
+ const box=$("history-list");
+ if(!box)return;
+ box.innerHTML=moves.length?moves.map(m=>`
+  <div class="list-row">
+   <div>
+    <strong>${esc(m.products?.name||productName(m.product_id))}</strong>
+    <small>${new Date(m.created_at).toLocaleString("it-IT")}</small>
+    <small>${esc(m.note||"")}</small>
+   </div>
+   <span class="${m.movement_type==="in"?"positive":"negative"}">
+    ${m.movement_type==="in"?"+":"−"}${moneyOrNumber(m.quantity)} ${esc(m.unit||"")}
+   </span>
+  </div>
+ `).join(""):"<p>Nessun movimento registrato.</p>";
+}
+
+function renderBuyList(){
+ const box=$("buy-list");
+ if(!box)return;
+ const list=lowProducts();
+ box.innerHTML=list.length?list.map(p=>`
+  <div class="list-row">
+   <strong>${esc(p.name)}</strong>
+   <span>Da acquistare: ${moneyOrNumber(Math.max(0,Number(p.min_quantity||0)-Number(p.quantity||0)))} ${esc(unitName(p))}</span>
+  </div>
+ `).join(""):"<p>La lista della spesa è vuota.</p>";
+}
+
+function resetProduct(){
+ $("product-form")?.reset();
+ if($("product-id"))$("product-id").value="";
+ if($("product-image-preview"))$("product-image-preview").innerHTML="";
+ if($("product-form-title"))$("product-form-title").textContent="Nuovo prodotto";
+}
+$("product-reset")?.addEventListener("click",resetProduct);
+
+window.editProduct=id=>{
+ const p=products.find(x=>x.id===id);
+ if(!p)return;
+ $("product-id").value=p.id;
+ $("product-name").value=p.name||"";
+ $("product-brand").value=p.brand||"";
+ $("product-barcode").value=p.barcode||"";
+ $("product-category").value=p.category_id||"";
+ $("product-unit").value=p.unit||"pz";
+ $("product-min").value=p.min_quantity??0;
+ $("product-image-url").value=p.image_url||"";
+ $("product-image-file").value="";
+ $("product-image-preview").innerHTML=p.image_url
+  ?`<img src="${esc(safeImageUrl(p.image_url))}" alt="Anteprima" class="preview-image">`:"";
+ $("product-form-title").textContent="Modifica prodotto";
+ tab("inventory");
+ $("product-name").focus();
+};
+
+$("product-image-file")?.addEventListener("change",e=>{
+ const file=e.target.files?.[0];
+ const preview=$("product-image-preview");
+ if(!file||!preview)return;
+
+ if(!["image/jpeg","image/png","image/webp"].includes(file.type)){
+  notice("Formato non supportato. Usa JPG, PNG o WEBP.",true);
+  e.target.value="";
+  return;
+ }
+ if(file.size>5*1024*1024){
+  notice("L'immagine deve essere inferiore a 5 MB.",true);
+  e.target.value="";
+  return;
+ }
+ const reader=new FileReader();
+ reader.onload=()=>preview.innerHTML=`<img class="preview-image" src="${reader.result}" alt="Anteprima">`;
+ reader.readAsDataURL(file);
+});
+
+async function uploadProductImage(file){
+ const ext=file.type==="image/png"?"png":file.type==="image/webp"?"webp":"jpg";
+ const path=user.id+"/"+crypto.randomUUID()+"."+ext;
+ const {error}=await db.storage.from("product-images").upload(path,file,{
+  contentType:file.type,
+  upsert:false
+ });
+ if(error)throw error;
+ const {data}=db.storage.from("product-images").getPublicUrl(path);
+ return data.publicUrl;
+}
+
+$("product-form")?.addEventListener("submit",async e=>{
+ e.preventDefault();
+ try{
+  const id=$("product-id").value;
+  const file=$("product-image-file").files?.[0];
+  let imageUrl=$("product-image-url").value.trim();
+
+  if(file)imageUrl=await uploadProductImage(file);
+
+  const payload={
+   name:$("product-name").value.trim(),
+   brand:$("product-brand").value.trim()||null,
+   barcode:$("product-barcode").value.trim()||null,
+   category_id:$("product-category").value||null,
+   unit:$("product-unit").value.trim()||"pz",
+   min_quantity:Number($("product-min").value||0),
+   image_url:imageUrl||null,
+   updated_at:new Date().toISOString()
+  };
+
+  if(!payload.name)throw new Error("Inserisci il nome del prodotto.");
+
+  const result=id
+   ?await db.from("products").update(payload).eq("id",id)
+   :await db.from("products").insert(payload);
+
+  if(result.error)throw result.error;
+
+  notice(id?"Prodotto aggiornato.":"Prodotto aggiunto.");
+  resetProduct();
+  await refresh();
+ }catch(err){notice(err.message||"Errore nel salvataggio.",true);}
+});
+
+$("category-form")?.addEventListener("submit",async e=>{
+ e.preventDefault();
+ const name=$("category-name").value.trim();
+ if(!name)return;
+ const {error}=await db.from("categories").insert({name});
+ if(error)return notice(error.message,true);
+ $("category-name").value="";
+ notice("Categoria aggiunta.");
+ await refresh();
+});
+
+window.renameCategory=async id=>{
+ const category=cats.find(c=>c.id===id);
+ if(!category)return;
+ const name=prompt("Nuovo nome della categoria:",category.name);
+ if(name===null)return;
+ if(!name.trim())return notice("Il nome non può essere vuoto.",true);
+
+ const {error}=await db.from("categories")
+  .update({name:name.trim()}).eq("id",id);
+
+ if(error)return notice(error.message,true);
+ notice("Categoria rinominata.");
+ await refresh();
+};
+
+$("movement-form")?.addEventListener("submit",async e=>{
+ e.preventDefault();
+ const productId=$("movement-product").value;
+ const type=$("movement-type").value;
+ const quantity=Number($("movement-quantity").value);
+ const note=$("movement-note").value.trim();
+
+ if(!productId)return notice("Seleziona un prodotto.",true);
+ if(!Number.isFinite(quantity)||quantity<=0)return notice("Inserisci una quantità valida.",true);
+
+ const product=products.find(p=>p.id===productId);
+ if(!product)return notice("Prodotto non trovato.",true);
+
+ if(type==="out"&&quantity>Number(product.quantity||0)){
+  return notice("Quantità superiore alla giacenza disponibile.",true);
+ }
+
+ const {error}=await db.from("movements").insert({
+  product_id:productId,
+  movement_type:type,
+  quantity,
+  unit:product.unit||"pz",
+  note:note||null
+ });
+
+ if(error)return notice(error.message,true);
+
+ $("movement-form").reset();
+ notice("Movimento registrato.");
+ await refresh();
+});
+
+$("invite-form")?.addEventListener("submit",async e=>{
+ e.preventDefault();
+ const email=$("invite-email").value.trim();
+ if(!email)return notice("Inserisci un indirizzo email.",true);
+
+ const {error}=await db.functions.invoke("invite-manager",{
+  body:{email}
+ });
+
+ if(error)return notice(error.message,true);
+ $("invite-form").reset();
+ notice("Invito inviato.");
+ await loadUsers();
+});
+
+async function loadUsers(){
+ if(!admin())return;
+ const box=$("users-list");
+ if(!box)return;
+
+ const {data,error}=await db.from("profiles")
+  .select("id,email,role,active")
+  .order("email");
+
+ if(error){notice(error.message,true);return;}
+
+ box.innerHTML=(data||[]).map(u=>`
+  <div class="user-row">
+   <div>
+    <strong>${esc(u.email||u.id)}</strong>
+    <small>${u.active?"Attivo":"Disattivato"}</small>
+   </div>
+   <select aria-label="Ruolo" onchange="changeUserRole('${u.id}',this.value)">
+    <option value="manager" ${u.role==="manager"?"selected":""}>Gestore</option>
+    <option value="admin" ${u.role==="admin"?"selected":""}>Amministratore</option>
+   </select>
+   <button type="button" class="secondary" onclick="toggleUser('${u.id}',${!u.active})">
+    ${u.active?"Disattiva":"Attiva"}
+   </button>
+  </div>
+ `).join("")||"<p>Nessun utente trovato.</p>";
+}
+async function changeUserRole(id,role){
+ if(!admin())return;
+ if(id===user.id&&role!=="admin"){
+  notice("Non puoi rimuovere il tuo ruolo di amministratore.",true);
+  await loadUsers();
+  return;
+ }
+ if(!["admin","manager"].includes(role))return;
+
+ if(!confirm("Confermi la modifica del ruolo?")){
+  await loadUsers();
+  return;
+ }
+
+ const {error}=await db.from("profiles")
+  .update({role}).eq("id",id);
+
+ if(error){
+  notice(error.message,true);
+  await loadUsers();
+  return;
+ }
+
+ notice("Ruolo aggiornato.");
+ await loadUsers();
+}
+window.changeUserRole=changeUserRole;
+
+async function toggleUser(id,active){
+ if(!admin())return;
+ if(id===user.id&&!active){
+  notice("Non puoi disattivare il tuo account amministratore.",true);
+  return;
+ }
+
+ const message=active
+  ?"Vuoi riattivare questo account?"
+  :"Vuoi disattivare questo account?";
+
+ if(!confirm(message))return;
+
+ const {error}=await db.from("profiles")
+  .update({active}).eq("id",id);
+
+ if(error)return notice(error.message,true);
+
+ notice(active?"Account riattivato.":"Account disattivato.");
+ await loadUsers();
+}
+window.toggleUser=toggleUser;
+
+/* SCANNER BARCODE */
+async function startScanner(){
+ if(!window.Html5Qrcode){
+  return notice("Libreria scanner non disponibile.",true);
+ }
+
+ try{
+  if(!qr)qr=new Html5Qrcode("reader");
+
+  show("scanner-box",true);
+
+  await qr.start(
+   {facingMode:"environment"},
+   {fps:10,qrbox:{width:250,height:150}},
+   async decodedText=>{
+    $("product-barcode").value=decodedText;
+    await stopScanner();
+    notice("Codice a barre acquisito.");
+   },
+   ()=>{}
+  );
+ }catch(err){
+  notice("Impossibile avviare la fotocamera. Controlla i permessi del browser.",true);
+ }
+}
+
+async function stopScanner(){
+ if(!qr)return;
+ try{
+  if(qr.isScanning)await qr.stop();
+  await qr.clear();
+ }catch(e){}
+ show("scanner-box",false);
+}
+
+$("scan-start")?.addEventListener("click",startScanner);
+$("scan-stop")?.addEventListener("click",stopScanner);
+
+/* RICERCA PRODOTTI NEI CATALOGHI */
+const catalogues=[
+ "https://world.openfoodfacts.org",
+ "https://world.openproductsfacts.org",
+ "https://world.openbeautyfacts.org",
+ "https://world.openpetfoodfacts.org"
+];
+
+function catalogProduct(p){
+ return {
+  name:p.product_name||p.product_name_it||"",
+  brand:p.brands||"",
+  barcode:p.code||"",
+  image:p.image_url||p.image_front_url||""
+ };
+}
+
+function renderCatalogResults(items){
+ const box=$("catalog-results");
+ if(!box)return;
+
+ if(!items.length){
+  box.innerHTML="<p>Nessun prodotto trovato nei cataloghi consultati.</p>";
+  return;
+ }
+
+ box.innerHTML=items.map((p,i)=>`
+  <div class="catalog-row">
+   <div class="product-info">
+    ${p.image?`<img class="product-thumb" src="${esc(safeImageUrl(p.image))}" alt="">`:""}
+    <div>
+     <strong>${esc(p.name||"Prodotto senza nome")}</strong>
+     <small>${esc(p.brand||"Marca non indicata")}</small>
+     <small>${esc(p.barcode||"Codice non disponibile")}</small>
+    </div>
+   </div>
+   <button type="button" class="secondary" onclick="selectCatalogProduct(${i})">
+    Seleziona
+   </button>
+  </div>
+ `).join("");
+
+ window.catalogResults=items;
+}
+
+window.selectCatalogProduct=index=>{
+ const p=window.catalogResults?.[index];
+ if(!p)return;
+
+ $("product-name").value=p.name||"";
+ $("product-brand").value=p.brand||"";
+ $("product-barcode").value=p.barcode||"";
+ if(p.image)$("product-image-url").value=p.image;
+
+ if($("product-image-preview")){
+  $("product-image-preview").innerHTML=p.image
+   ?`<img class="preview-image" src="${esc(safeImageUrl(p.image))}" alt="Anteprima">`
+   :"";
+ }
+
+ notice("Dati del prodotto inseriti. Controllali prima di salvare.");
+};
+
+async function searchCatalog(){
+ const barcode=$("catalog-barcode")?.value.trim()||"";
+ const name=$("catalog-name")?.value.trim()||"";
+ const box=$("catalog-results");
+
+ if(!barcode&&!name){
+  notice("Inserisci un codice a barre oppure un nome.",true);
+  return;
+ }
+
+ if(box)box.innerHTML="<p>Ricerca in corso...</p>";
+
+ const all=[];
+
+ for(const base of catalogues){
+  try{
+   let endpoint;
+
+   if(barcode){
+    endpoint=base+"/api/v2/product/"+encodeURIComponent(barcode)+
+     ".json?fields=product_name,brands,quantity,code,image_url,image_front_url";
+   }else{
+    endpoint=base+"/cgi/search.pl?search_terms="+
+     encodeURIComponent(name)+
+     "&search_simple=1&action=process&json=1&page_size=8";
+   }
+
+   const response=await fetch(endpoint);
+   if(!response.ok)continue;
+
+   const data=await response.json();
+
+   if(barcode){
+    if(data.status===1&&data.product){
+     all.push(catalogProduct(data.product));
+    }
+   }else{
+    (data.products||[]).forEach(p=>all.push(catalogProduct(p)));
+   }
+  }catch(err){
+   // Un catalogo non raggiungibile non blocca gli altri.
+  }
+ }
+
+ const unique=[];
+ const seen=new Set();
+
+ all.forEach(p=>{
+  const key=(p.barcode||p.name).toLowerCase();
+  if(key&&!seen.has(key)){
+   seen.add(key);
+   unique.push(p);
+  }
+ });
+
+ renderCatalogResults(unique);
+
+ if(!unique.length){
+  notice("Nessun risultato. Puoi inserire i dati e la foto manualmente.",true);
+ }
+}
+
+$("catalog-search")?.addEventListener("click",searchCatalog);
+$("catalog-barcode")?.addEventListener("keydown",e=>{
+ if(e.key==="Enter"){e.preventDefault();searchCatalog();}
+});
+$("catalog-name")?.addEventListener("keydown",e=>{
+ if(e.key==="Enter"){e.preventDefault();searchCatalog();}
+});
+
+/* AVVIO INTERFACCIA */
+show("app",false);
+show("userbar",false);
+show("themebox",false);
+show("loginform",true);
+show("setpass",false);
+
+})();
+</script>
+</body>
+</html>
