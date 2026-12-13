@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SCORTE CHINELLATO MANAGER · V3.1</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.min.js"></script>
+<script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+<style>
+:root{--head:#123d35;--accent:#176b57;--soft:#e5eeea}
+*{box-sizing:border-box}
+body{margin:0;background:#f2f5f4;color:#172522;font:15px system-ui}
+header{background:var(--head);color:white;padding:18px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+h1{font-size:clamp(20px,4vw,27px);margin:0}
+main{max-width:1120px;margin:20px auto;padding:0 14px}
+.card{background:white;border:1px solid #dfe7e3;border-radius:13px;padding:17px;margin-bottom:15px}
+h2{font-size:18px;margin:0 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+label{display:block;font-weight:650;font-size:13px;margin:0 0 5px}
+input,select{width:100%;padding:10px;border:1px solid #c8d4ce;border-radius:8px;font:inherit}
+button{border:0;border-radius:8px;padding:10px 13px;background:var(--accent);color:white;font:inherit;font-weight:650;cursor:pointer;margin:3px}
+button.alt{background:var(--soft);color:#214238}
+button.red{background:#a93434}
+.hidden{display:none!important}
+.muted{color:#66766e;font-size:13px}
+.notice{padding:10px;border-radius:8px;background:#eaf4ef;margin:10px 0}
+.error{background:#fff0ef;color:#9c2929}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+nav button{background:#dce9e3;color:#214238}
+nav button.active{background:var(--accent);color:white}
+.tab{display:none}
+.tab.active{display:block}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.stat{background:#f7faf8;padding:14px;border:1px solid #e2eae5;border-radius:10px}
+.stat strong{font-size:25px;display:block}
+.tablewrap{overflow:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td,th{text-align:left;padding:9px;border-bottom:1px solid #e5ebe7}
+th{font-size:12px;color:#607168;text-transform:uppercase}
+.row{display:flex;gap:8px;align-items:end;flex-wrap:wrap}
+.row>div{flex:1;min-width:180px}
+.product-thumb{width:48px;height:48px;object-fit:contain;border-radius:6px;background:#f5f7f6}
+#reader{max-width:380px}
+.preview{max-width:110px;max-height:110px;object-fit:contain;display:block;margin-top:8px}
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>SCORTE CHINELLATO MANAGER</h1>
+    <small>Inventario condiviso · Versione 3.1</small>
+  </div>
+  <div class="row" style="align-items:center;flex:0 1 auto">
+    <div id="themebox" class="hidden" style="min-width:130px">
+      <label for="theme">Colore menu</label>
+      <select id="theme">
+        <option value="verde">Verde</option>
+        <option value="blu">Blu</option>
+        <option value="rosso">Rosso</option>
+        <option value="viola">Viola</option>
+        <option value="arancio">Arancione</option>
+        <option value="scuro">Antracite</option>
+      </select>
+    </div>
+    <div id="userbar" class="hidden">
+      <span id="who"></span>
+      <button class="alt" id="logout">Esci</button>
+    </div>
+  </div>
+</header>
+
+<main>
+<section id="login" class="card" style="max-width:450px;margin:40px auto">
+  <h2>Accesso gestori</h2>
+  <p class="muted">Solo utenti invitati dall'amministratore. Non è disponibile la registrazione pubblica.</p>
+  <div id="loginmsg" class="notice hidden"></div>
+  <form id="loginform">
+    <label>Email</label>
+    <input id="email" type="email" required autocomplete="username">
+    <br><br>
+    <label>Password</label>
+    <input id="password" type="password" required autocomplete="current-password">
+    <br><br>
+    <button>Accedi</button>
+    <button type="button" class="alt" id="forgot">Recupera password</button>
+  </form>
+  <form id="setpass" class="hidden">
+    <p>Imposta la password personale ricevuta con l'invito.</p>
+    <label>Nuova password</label>
+    <input id="newpass" type="password" minlength="10" required>
+    <br><br>
+    <button>Salva password</button>
+  </form>
+</section>
+
+<section id="app" class="hidden">
+<nav>
+  <button class="active" data-tab="home">Riepilogo</button>
+  <button data-tab="inventory">Inventario</button>
+  <button data-tab="move">Carico / Scarico</button>
+  <button data-tab="history">Storico</button>
+  <button data-tab="buy">Lista acquisti</button>
+  <button id="adminbtn" data-tab="admin" class="hidden">Amministrazione</button>
+</nav>
+
+<div id="msg" class="notice hidden"></div>
+
+<section id="home" class="tab active">
+  <div class="stats">
+    <div class="stat">Prodotti<strong id="nprod">0</strong></div>
+    <div class="stat">Sotto scorta<strong id="nlow">0</strong></div>
+    <div class="stat">Movimenti oggi<strong id="nmoves">0</strong></div>
+  </div>
+  <div class="card" style="margin-top:14px">
+    <h2>Da controllare</h2>
+    <div id="lowhome"></div>
+  </div>
+</section>
+
+<section id="inventory" class="tab">
+  <div class="card">
+    <div class="row">
+      <div><h2>Inventario</h2></div>
+      <div><input id="search" placeholder="Cerca nome, marca o barcode"></div>
+      <div id="addbox" class="hidden"><button id="addprod">Nuovo prodotto</button></div>
+    </div>
+    <div class="tablewrap">
+      <table>
+        <thead>
+          <tr><th>Foto</th><th>Prodotto</th><th>Categoria</th><th>Quantità</th><th>Minimo</th><th></th></tr>
+        </thead>
+        <tbody id="prodrows"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div id="prodcard" class="card hidden">
+    <h2 id="prodtitle">Nuovo prodotto</h2>
+    <form id="prodform">
+      <input id="pid" type="hidden">
+      <div class="grid">
+        <div><label>Nome</label><input id="pname" required></div>
+        <div><label>Categoria</label><select id="pcat"></select></div>
+        <div>
+          <label>Unità</label>
+          <input id="punit" list="units" value="pezzi" required>
+          <datalist id="units">
+            <option>bottiglie</option><option>lattine</option><option>casse</option>
+            <option>confezioni</option><option>pezzi</option><option>kg</option>
+            <option>g</option><option>litri</option><option>ml</option>
+          </datalist>
+        </div>
+        <div>
+          <label>Barcode</label>
+          <div class="row">
+            <div><input id="pbar"></div>
+            <button type="button" id="scan" class="alt">Scansiona</button>
+          </div>
+        </div>
+        <div><label>Marca</label><input id="pbrand" placeholder="Marca del prodotto"></div>
+        <div><label>Foto prodotto (URL catalogo o web)</label><input id="pimage" type="url" placeholder="Indirizzo immagine"></div>
+        <div>
+          <label>Oppure scegli una foto dalla galleria</label>
+          <input id="pfile" type="file" accept="image/jpeg,image/png,image/webp">
+          <small class="muted">JPG, PNG o WebP · massimo 5 MB</small>
+          <img id="imagepreview" class="preview hidden" alt="Anteprima foto">
+        </div>
+        <div><label>Scorta minima</label><input id="pmin" type="number" min="0" step=".001" value="0"></div>
+      </div>
+      <div id="reader" class="hidden"></div>
+      <p class="muted">La quantità si inserisce con un movimento di carico, così resta nello storico.</p>
+      <button>Salva</button>
+      <button type="button" class="alt" id="cancelprod">Annulla</button>
+      <button type="button" class="alt" id="lookup">Cerca barcode</button>
+      <button type="button" class="alt" id="nameLookup">Cerca per nome</button>
+      <div id="lookupresults"></div>
+    </form>
+  </div>
+</section>
+
+<section id="move" class="tab">
+  <div class="card">
+    <h2>Registra movimento</h2>
+    <form id="moveform">
+      <div class="grid">
+        <div><label>Prodotto</label><select id="mprod" required></select></div>
+        <div><label>Operazione</label><select id="mtype"><option value="in">Carico</option><option value="out">Scarico</option></select></div>
+        <div><label>Quantità</label><input id="mqty" type="number" min=".001" step=".001" required></div>
+        <div><label>Nota</label><input id="mnote"></div>
+      </div>
+      <br><button>Registra</button>
+    </form>
+  </div>
+</section>
+
+<section id="history" class="tab">
+  <div class="card">
+    <h2>Storico movimenti</h2>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Data</th><th>Prodotto</th><th>Tipo</th><th>Quantità</th><th>Nota</th></tr></thead>
+        <tbody id="histrows"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="buy" class="tab">
+  <div class="card"><h2>Lista acquisti</h2><div id="buylist"></div></div>
+</section>
+
+<section id="admin" class="tab">
+  <div class="card">
+    <h2>Invita gestore</h2>
+    <form id="inviteform" class="row">
+      <div><label>Email</label><input id="invemail" type="email" required></div>
+      <button>Invia invito</button>
+    </form>
+  </div>
+  <div class="card">
+    <h2>Utenti</h2>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Email</th><th>Ruolo</th><th>Stato</th><th></th></tr></thead>
+        <tbody id="users"></tbody>
+      </table>
+    </div>
+  </div>
+  <div class="card">
+    <h2>Categorie</h2>
+    <form id="catform" class="row">
+      <div><label>Nuova categoria</label><input id="catname" required></div>
+      <button>Aggiungi</button>
+    </form>
+    <div id="cats"></div>
+  </div>
+</section>
+</section>
+</main>
