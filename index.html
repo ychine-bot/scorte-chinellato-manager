@@ -296,7 +296,11 @@ $("loginform")?.addEventListener("submit",async e=>{
  const password=$("password").value;
  loginNotice("Accesso in corso...");
  const {error}=await db.auth.signInWithPassword({email,password});
- if(error)loginNotice(error.message,true);
+ if(error){
+ loginNotice("ERRORE LOGIN: "+error.message,true);
+}else{
+ loginNotice("LOGIN RIUSCITO: caricamento profilo...");
+}
 });
 $("logout")?.addEventListener("click",async()=>{
  await db.auth.signOut();
