@@ -1,280 +1,49 @@
-<!doctype html>
-<html lang="it">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#183b32">
-<title>Scorte Chinellato Manager</title>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="https://unpkg.com/html5-qrcode"></script>
+<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SCORTE CHINELLATO MANAGER</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.min.js"></script>
+<script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
 <style>
-:root{--bg:#f3f5f2;--card:#fff;--ink:#1d2924;--muted:#66736c;--brand:#183b32;--accent:#d9a441;--line:#dce4de;--danger:#a83232;--good:#24734a}
-[data-theme="dark"]{--bg:#17211d;--card:#23312b;--ink:#eef4ef;--muted:#b3c0b7;--brand:#102820;--accent:#e0b65f;--line:#3a4b41;--danger:#ff8585;--good:#7ed6a0}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px system-ui,-apple-system,Segoe UI,sans-serif}
-header{background:var(--brand);color:white;padding:16px max(16px,calc((100% - 1100px)/2));display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
-h1{font-size:20px;margin:0}header small{opacity:.8}.wrap{max-width:1100px;margin:auto;padding:18px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0;box-shadow:0 2px 10px #00000008}
-h2{font-size:19px;margin:0 0 12px}h3{font-size:16px;margin:0 0 10px}
-input,select,textarea,button{font:inherit;border-radius:9px;padding:10px 12px;border:1px solid var(--line);background:var(--card);color:var(--ink);max-width:100%}
-input,select,textarea{width:100%;margin:4px 0 10px}textarea{min-height:70px}
-button{background:var(--brand);color:white;border:0;cursor:pointer;font-weight:600}button.secondary{background:#e8eee9;color:#20352b}button.danger{background:var(--danger)}button:disabled{opacity:.5;cursor:wait}
-label{display:block;font-size:13px;font-weight:650;color:var(--muted)}
-.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.row>*{flex:1}.row button{flex:0 0 auto}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
-.stats{font-size:27px;font-weight:750}.muted{color:var(--muted)}.hidden{display:none!important}
-nav{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}nav button{background:#dfe8e1;color:#193b30}nav button.active{background:var(--brand);color:#fff}
-table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:9px;border-bottom:1px solid var(--line);vertical-align:middle}th{color:var(--muted)}
-.tablewrap{overflow-x:auto}.pill{display:inline-block;border-radius:99px;padding:3px 9px;background:#e8eee9;color:#244b39;font-size:12px}
-.low{color:var(--danger);font-weight:700}.ok{color:var(--good);font-weight:700}
-.notice{padding:10px 12px;border-radius:9px;background:#fff2d6;color:#604411;margin:10px 0}.notice.error{background:#ffe5e5;color:#8b2020}.notice.success{background:#e0f4e7;color:#195a32}
-.productimg{width:44px;height:44px;object-fit:cover;border-radius:8px;background:#eee}.right{margin-left:auto}
-#login{max-width:430px;margin:8vh auto}.tiny{font-size:12px}.actions{display:flex;gap:6px;flex-wrap:wrap}.actions button{padding:7px 9px;font-size:12px}
-@media(max-width:600px){.wrap{padding:12px}header{padding:14px}.stats{font-size:23px}th,td{padding:7px}}
-</style>
-</head>
-<body>
-<header>
- <div><h1>SCORTE CHINELLATO MANAGER</h1><small>Gestione magazzino</small></div>
- <div id="userbar" class="hidden row" style="flex:0 1 auto">
-  <span id="who"></span><span id="role" class="pill"></span>
-  <select id="theme" aria-label="Tema" style="width:auto;margin:0"><option value="light">Chiaro</option><option value="dark">Scuro</option></select>
-  <button id="logout" class="secondary">Esci</button>
- </div>
-</header>
-<main class="wrap">
-<section id="login" class="card">
- <h2>Accedi</h2>
- <p class="muted">Accesso riservato agli utenti invitati dall'amministratore.</p>
- <form id="loginform">
-  <label for="email">Email</label><input id="email" type="email" autocomplete="username" required>
-  <label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required>
-  <button id="loginbtn" type="submit">Accedi</button>
- </form>
- <div id="loginmsg" class="notice hidden" role="status"></div>
- <form id="setpass" class="hidden">
-  <h3>Imposta nuova password</h3>
-  <label for="newpass">Nuova password</label><input id="newpass" type="password" minlength="8" required>
-  <button type="submit">Salva password</button>
- </form>
-</section>
-<section id="app" class="hidden">
- <div id="msg" class="notice hidden" role="status"></div>
- <nav id="tabs">
-  <button data-tab="home" class="active">Riepilogo</button>
-  <button data-tab="inventory">Prodotti</button>
-  <button data-tab="movement">Movimento</button>
-  <button data-tab="history">Storico</button>
-  <button data-tab="buy">Lista acquisti</button>
-  <button data-tab="categories">Categorie</button>
-  <button data-tab="admin" id="adminbtn" class="hidden">Utenti</button>
- </nav>
- <section id="home" class="panel">
-  <div class="grid">
-   <div class="card"><div class="muted">Prodotti</div><div id="nprod" class="stats">—</div></div>
-   <div class="card"><div class="muted">Sotto scorta minima</div><div id="nlow" class="stats">—</div></div>
-   <div class="card"><div class="muted">Movimenti registrati</div><div id="nmoves" class="stats">—</div></div>
-  </div>
-  <div class="card"><h2>Da riordinare</h2><div id="lowhome" class="tablewrap"></div></div>
- </section>
- <section id="inventory" class="panel hidden">
-  <div class="card">
-   <div class="row"><h2>Prodotti</h2><button id="newproduct">+ Nuovo prodotto</button></div>
-   <label for="search">Cerca per nome, marca o codice a barre</label><input id="search" placeholder="Cerca...">
-   <div class="tablewrap"><table><thead><tr><th>Prodotto</th><th>Categoria</th><th>Giacenza</th><th>Minimo</th><th></th></tr></thead><tbody id="prodrows"></tbody></table></div>
-  </div>
-  <div id="producteditor" class="card hidden">
-   <h2 id="editor-title">Nuovo prodotto</h2>
-   <form id="prodform">
-    <input id="pid" type="hidden">
-    <div class="grid">
-     <div><label for="pname">Nome *</label><input id="pname" required></div>
-     <div><label for="pbrand">Marca</label><input id="pbrand"></div>
-     <div><label for="pbar">Codice a barre</label><input id="pbar"></div>
-     <div><label for="pcat">Categoria</label><select id="pcat"></select></div>
-     <div><label for="punit">Unità (pz, bottiglie, kg...)</label><input id="punit" value="pz" required></div>
-     <div><label for="pmin">Scorta minima</label><input id="pmin" type="number" min="0" step="0.01" value="0"></div>
-    </div>
-    <label for="pfile">Foto prodotto (facoltativa)</label><input id="pfile" type="file" accept="image/jpeg,image/png,image/webp">
-    <div class="row"><img id="imagepreview" class="productimg hidden" alt="Anteprima"><span id="imagehint" class="muted tiny">Massimo 5 MB. JPG, PNG o WebP.</span></div>
-    <div class="row"><button type="submit">Salva prodotto</button><button type="button" id="cancelproduct" class="secondary">Annulla</button></div>
-   </form>
-  </div>
-  <div class="card">
-   <h3>Ricerca prodotto per codice a barre</h3>
-   <div class="row"><input id="lookupcode" placeholder="Codice a barre"><button id="lookup">Cerca</button><button id="scan" class="secondary">Scansiona</button></div>
-   <div id="reader" class="hidden" style="max-width:420px"></div><div id="lookupresults" class="muted tiny"></div>
-  </div>
- </section>
- <section id="movement" class="panel hidden">
-  <div class="card"><h2>Registra movimento</h2>
-   <form id="moveform">
-    <label for="mprod">Prodotto</label><select id="mprod" required></select>
-    <div class="grid"><div><label for="mtype">Tipo</label><select id="mtype"><option value="in">Carico (+)</option><option value="out">Scarico (−)</option></select></div>
-    <div><label for="mqty">Quantità</label><input id="mqty" type="number" min="0.01" step="0.01" required></div></div>
-    <label for="mnote">Nota (facoltativa)</label><textarea id="mnote"></textarea>
-    <button type="submit">Registra movimento</button>
-   </form>
-  </div>
- </section>
- <section id="history" class="panel hidden"><div class="card"><h2>Storico movimenti</h2><div class="tablewrap"><table><thead><tr><th>Data</th><th>Prodotto</th><th>Tipo</th><th>Quantità</th><th>Nota</th></tr></thead><tbody id="histrows"></tbody></table></div></div></section>
- <section id="buy" class="panel hidden"><div class="card"><h2>Lista acquisti</h2><div id="buylist"></div></div></section>
- <section id="categories" class="panel hidden"><div class="card"><h2>Categorie</h2><form id="catform" class="row"><input id="catname" placeholder="Nuova categoria" required><button type="submit">Aggiungi</button></form><div id="cats"></div></div></section>
- <section id="admin" class="panel hidden">
-  <div class="card"><h2>Invita gestore</h2><form id="inviteform" class="row"><input id="invemail" type="email" placeholder="Email del gestore" required><button type="submit">Invita</button></form><p class="muted tiny">L'invito viene inviato tramite la funzione sicura del progetto.</p></div>
-  <div class="card"><h2>Utenti</h2><div class="tablewrap"><table><thead><tr><th>Email</th><th>Ruolo</th><th>Stato</th><th>Azioni</th></tr></thead><tbody id="users"></tbody></table></div></div>
- </section>
-</section>
-</main>
+*{box-sizing:border-box}body{margin:0;background:#f2f5f4;color:#172522;font:15px system-ui}header{background:#123d35;color:white;padding:20px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}h1{font-size:clamp(20px,4vw,27px);margin:0}main{max-width:1100px;margin:20px auto;padding:0 14px}.card{background:white;border:1px solid #dfe7e3;border-radius:13px;padding:17px;margin-bottom:15px}h2{font-size:18px;margin:0 0 14px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}label{display:block;font-weight:650;font-size:13px;margin:0 0 5px}input,select{width:100%;padding:10px;border:1px solid #c8d4ce;border-radius:8px;font:inherit}button{border:0;border-radius:8px;padding:10px 13px;background:#176b57;color:white;font:inherit;font-weight:650;cursor:pointer;margin:3px}button.alt{background:#e5eeea;color:#214238}button.red{background:#a93434}.hidden{display:none!important}.muted{color:#66766e;font-size:13px}.notice{padding:10px;border-radius:8px;background:#eaf4ef;margin:10px 0}.error{background:#fff0ef;color:#9c2929}nav{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}nav button{background:#dce9e3;color:#214238}nav button.active{background:#176b57;color:white}.tab{display:none}.tab.active{display:block}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}.stat{background:#f7faf8;padding:14px;border:1px solid #e2eae5;border-radius:10px}.stat strong{font-size:25px;display:block}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:14px}td,th{text-align:left;padding:9px;border-bottom:1px solid #e5ebe7}th{font-size:12px;color:#607168;text-transform:uppercase}.row{display:flex;gap:8px;align-items:end;flex-wrap:wrap}.row>div{flex:1;min-width:180px}#reader{max-width:380px}
+</style></head><body>
+<header><div><h1>SCORTE CHINELLATO MANAGER</h1><small>Inventario condiviso</small></div><div id="userbar" class="hidden"><span id="who"></span><button class="alt" id="logout">Esci</button></div></header>
+<main>
+<section id="login" class="card" style="max-width:450px;margin:40px auto"><h2>Accesso gestori</h2><p class="muted">Solo utenti invitati dall'amministratore. Non è disponibile la registrazione pubblica.</p><div id="loginmsg" class="notice hidden"></div>
+<form id="loginform"><label>Email</label><input id="email" type="email" required autocomplete="username"><br><br><label>Password</label><input id="password" type="password" required autocomplete="current-password"><br><br><button>Accedi</button><button type="button" class="alt" id="forgot">Recupera password</button></form>
+<form id="setpass" class="hidden"><p>Imposta la password personale ricevuta con l'invito.</p><label>Nuova password</label><input id="newpass" type="password" minlength="10" required><br><br><button>Salva password</button></form></section>
+<section id="app" class="hidden"><nav><button class="active" data-tab="home">Riepilogo</button><button data-tab="inventory">Inventario</button><button data-tab="move">Carico / Scarico</button><button data-tab="history">Storico</button><button data-tab="buy">Lista acquisti</button><button id="adminbtn" data-tab="admin" class="hidden">Amministrazione</button></nav><div id="msg" class="notice hidden"></div>
+<section id="home" class="tab active"><div class="stats"><div class="stat">Prodotti<strong id="nprod">0</strong></div><div class="stat">Sotto scorta<strong id="nlow">0</strong></div><div class="stat">Movimenti oggi<strong id="nmoves">0</strong></div></div><div class="card" style="margin-top:14px"><h2>Da controllare</h2><div id="lowhome"></div></div></section>
+<section id="inventory" class="tab"><div class="card"><div class="row"><div><h2>Inventario</h2></div><div><input id="search" placeholder="Cerca nome o barcode"></div><div id="addbox" class="hidden"><button id="addprod">Nuovo prodotto</button></div></div><div class="tablewrap"><table><thead><tr><th>Prodotto</th><th>Categoria</th><th>Quantità</th><th>Minimo</th><th></th></tr></thead><tbody id="prodrows"></tbody></table></div></div>
+<div id="prodcard" class="card hidden"><h2 id="prodtitle">Nuovo prodotto</h2><form id="prodform"><input id="pid" type="hidden"><div class="grid"><div><label>Nome</label><input id="pname" required></div><div><label>Categoria</label><select id="pcat"></select></div><div><label>Unità</label><input id="punit" list="units" value="pezzi" required><datalist id="units"><option>bottiglie</option><option>lattine</option><option>casse</option><option>confezioni</option><option>pezzi</option><option>kg</option><option>g</option><option>litri</option><option>ml</option></datalist></div><div><label>Barcode</label><div class="row"><div><input id="pbar"></div><button type="button" id="scan" class="alt">Scansiona</button></div></div><div><label>Scorta minima</label><input id="pmin" type="number" min="0" step=".001" value="0"></div></div><div id="reader" class="hidden"></div><p class="muted">La quantità si inserisce con un movimento di carico, così resta nello storico.</p><button>Salva</button><button type="button" class="alt" id="cancelprod">Annulla</button><button type="button" class="alt" id="lookup">Cerca nome dal barcode</button></form></div></section>
+<section id="move" class="tab"><div class="card"><h2>Registra movimento</h2><form id="moveform"><div class="grid"><div><label>Prodotto</label><select id="mprod" required></select></div><div><label>Operazione</label><select id="mtype"><option value="in">Carico</option><option value="out">Scarico</option></select></div><div><label>Quantità</label><input id="mqty" type="number" min=".001" step=".001" required></div><div><label>Nota</label><input id="mnote"></div></div><br><button>Registra</button></form></div></section>
+<section id="history" class="tab"><div class="card"><h2>Storico movimenti</h2><div class="tablewrap"><table><thead><tr><th>Data</th><th>Prodotto</th><th>Tipo</th><th>Quantità</th><th>Nota</th></tr></thead><tbody id="histrows"></tbody></table></div></div></section>
+<section id="buy" class="tab"><div class="card"><h2>Lista acquisti</h2><div id="buylist"></div></div></section>
+<section id="admin" class="tab"><div class="card"><h2>Invita gestore</h2><form id="inviteform" class="row"><div><label>Email</label><input id="invemail" type="email" required></div><button>Invia invito</button></form></div><div class="card"><h2>Utenti</h2><div class="tablewrap"><table><thead><tr><th>Email</th><th>Ruolo</th><th>Stato</th><th></th></tr></thead><tbody id="users"></tbody></table></div></div><div class="card"><h2>Categorie</h2><form id="catform" class="row"><div><label>Nuova categoria</label><input id="catname" required></div><button>Aggiungi</button></form><p id="cats"></p></div></section>
+</section></main>
 <script>
-(() => {
-"use strict";
-const SUPABASE_URL = "https://jiumbvwehwacscoirqyq.supabase.co";
-const SUPABASE_KEY = "sb_publishable_bA7KqDqDv1bRsO8jdEkn4w_KG_kZGm-";
-const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-const $ = id => document.getElementById(id);
-let user=null, profile=null, products=[], categories=[], movements=[], scanner=null, startedUserId=null, startPromise=null;
-const esc = v => String(v ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-function show(id,on=true){const el=$(id);if(el)el.classList.toggle("hidden",!on)}
-function notice(text,error=false,where="msg"){const el=$(where);if(!el)return;el.textContent=text;el.className="notice"+(error?" error":"");}
-function clearNotice(where="msg"){show(where,false)}
-function isAdmin(){return profile?.role==="admin"}
-function tab(name){if(name==="admin"&&!isAdmin())name="home";document.querySelectorAll(".panel").forEach(x=>x.classList.toggle("hidden",x.id!==name));document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("active",b.dataset.tab===name));}
-function fmtDate(s){try{return new Date(s).toLocaleString("it-IT")}catch{return s||""}}
-function qty(n){return Number(n||0).toLocaleString("it-IT",{maximumFractionDigits:2})}
-function low(p){return Number(p.quantity||0)<=Number(p.min_quantity||0)}
-function categoryName(id){return categories.find(c=>c.id===id)?.name||"—"}
-async function refresh(){
- const [pr,ca,mv]=await Promise.all([
-  db.from("products").select("*, categories(name)").order("name"),
-  db.from("categories").select("*").order("name"),
-  db.from("movements").select("*, products(name)").order("created_at",{ascending:false}).limit(300)
- ]);
- if(pr.error)throw pr.error;if(ca.error)throw ca.error;if(mv.error)throw mv.error;
- products=pr.data||[];categories=ca.data||[];movements=mv.data||[];
- render();
-}
-function render(){
- $("nprod").textContent=products.length;
- $("nlow").textContent=products.filter(low).length;
- $("nmoves").textContent=movements.length;
- const lows=products.filter(low);
- $("lowhome").innerHTML=lows.length?`<table><thead><tr><th>Prodotto</th><th>Disponibile</th><th>Minimo</th></tr></thead><tbody>${lows.map(p=>`<tr><td>${esc(p.name)}</td><td class="low">${qty(p.quantity)} ${esc(p.unit)}</td><td>${qty(p.min_quantity)} ${esc(p.unit)}</td></tr>`).join("")}</tbody></table>`:"<p class='ok'>Tutti i prodotti sono sopra la scorta minima.</p>";
- const q=$("search").value.trim().toLocaleLowerCase();
- const filtered=products.filter(p=>[p.name,p.brand,p.barcode].some(v=>String(v||"").toLocaleLowerCase().includes(q)));
- $("prodrows").innerHTML=filtered.map(p=>`<tr><td>${p.image_url?`<img class="productimg" src="${esc(p.image_url)}" alt=""> `:""}<strong>${esc(p.name)}</strong><br><span class="muted tiny">${esc(p.brand||"")} ${p.barcode?"· "+esc(p.barcode):""}</span></td><td>${esc(categoryName(p.category_id))}</td><td class="${low(p)?"low":"ok"}">${qty(p.quantity)} ${esc(p.unit)}</td><td>${qty(p.min_quantity)}</td><td><div class="actions"><button data-edit="${esc(p.id)}">Modifica</button></div></td></tr>`).join("")||"<tr><td colspan='5'>Nessun prodotto trovato.</td></tr>";
- $("mprod").innerHTML=products.map(p=>`<option value="${esc(p.id)}">${esc(p.name)} (${qty(p.quantity)} ${esc(p.unit)})</option>`).join("");
- $("pcat").innerHTML="<option value=''>— Nessuna —</option>"+categories.map(c=>`<option value="${esc(c.id)}">${esc(c.name)}</option>`).join("");
- $("histrows").innerHTML=movements.map(m=>`<tr><td>${esc(fmtDate(m.created_at))}</td><td>${esc(m.products?.name||"Prodotto")}</td><td>${m.movement_type==="in"?"Carico":"Scarico"}</td><td>${m.movement_type==="in"?"+":"−"}${qty(m.quantity)} ${esc(m.unit||"")}</td><td>${esc(m.note||"")}</td></tr>`).join("")||"<tr><td colspan='5'>Nessun movimento.</td></tr>";
- $("buylist").innerHTML=lows.length?`<ul>${lows.map(p=>`<li><strong>${esc(p.name)}</strong>: ${qty(Math.max(0,Number(p.min_quantity||0)-Number(p.quantity||0)))} ${esc(p.unit)} da acquistare circa</li>`).join("")}</ul>`:"Nessun prodotto da riordinare.";
- $("cats").innerHTML=categories.map(c=>`<div class="row" style="border-bottom:1px solid var(--line);padding:8px 0"><span>${esc(c.name)}</span><button class="secondary" data-renamecat="${esc(c.id)}">Rinomina</button></div>`).join("")||"<p class='muted'>Nessuna categoria.</p>";
-}
-async function start(){
- const current=user;if(!current)return;
- const {data,error}=await db.from("profiles").select("*").eq("id",current.id).maybeSingle();
- if(error)throw error;
- if(!user||user.id!==current.id)return;
- if(!data||!data.active){await db.auth.signOut();notice("Account non attivo o profilo non trovato. Contatta l'amministratore.",true,"loginmsg");return;}
- profile=data;
- show("login",false);show("app",true);show("userbar",true);
- $("who").textContent=current.email||data.email||"";$("role").textContent=isAdmin()?"Amministratore":"Gestore";
- show("adminbtn",isAdmin());
- await refresh();tab("home");
-}
-function scheduleStart(sessionUser){
- if(!sessionUser)return;
- const id=sessionUser.id;
- if(startedUserId===id||startPromise)return;
- startedUserId=id;
- startPromise=start().catch(err=>{console.error(err);notice("Errore durante l'avvio: "+(err.message||"controlla la connessione e i permessi."),true);startedUserId=null;}).finally(()=>{startPromise=null;});
-}
-db.auth.onAuthStateChange((event,session)=>{
- user=session?.user||null;
- if(event==="PASSWORD_RECOVERY"||location.hash.includes("type=invite")){show("loginform",false);show("setpass",true);}
- if(user){setTimeout(()=>scheduleStart(user),0);}
- else{
-  startedUserId=null;startPromise=null;profile=null;
-  show("app",false);show("userbar",false);show("login",true);show("loginform",true);show("setpass",false);
- }
-});
-$("loginform").addEventListener("submit",async e=>{
- e.preventDefault();const btn=$("loginbtn");btn.disabled=true;notice("Accesso in corso…",false,"loginmsg");
- try{const {error}=await db.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});if(error)throw error;}
- catch(err){notice(err.message||"Accesso non riuscito.",true,"loginmsg");}
- finally{btn.disabled=false;}
-});
-$("setpass").addEventListener("submit",async e=>{
- e.preventDefault();try{const {error}=await db.auth.updateUser({password:$("newpass").value});if(error)throw error;notice("Password aggiornata. Ora puoi accedere.",false,"loginmsg");show("setpass",false);show("loginform",true);history.replaceState(null,"",location.pathname);}catch(err){notice(err.message,true,"loginmsg");}
-});
-$("logout").addEventListener("click",async()=>{await db.auth.signOut();});
-$("tabs").addEventListener("click",e=>{const b=e.target.closest("button[data-tab]");if(b)tab(b.dataset.tab);});
-$("theme").addEventListener("change",e=>{document.documentElement.dataset.theme=e.target.value;localStorage.setItem("scorte-theme",e.target.value);});
-const savedTheme=localStorage.getItem("scorte-theme")||"light";$("theme").value=savedTheme;document.documentElement.dataset.theme=savedTheme;
-$("search").addEventListener("input",render);
-$("newproduct").addEventListener("click",()=>openProduct());
-$("cancelproduct").addEventListener("click",()=>show("producteditor",false));
-function openProduct(p=null){
- $("prodform").reset();$("pid").value=p?.id||"";$("pname").value=p?.name||"";$("pbrand").value=p?.brand||"";$("pbar").value=p?.barcode||"";$("pcat").value=p?.category_id||"";$("punit").value=p?.unit||"pz";$("pmin").value=p?.min_quantity??0;
- $("editor-title").textContent=p?"Modifica prodotto":"Nuovo prodotto";$("imagepreview").src=p?.image_url||"";show("imagepreview",!!p?.image_url);$("imagehint").textContent=p?.image_url?"Foto attuale (puoi sostituirla)":"Massimo 5 MB. JPG, PNG o WebP.";show("producteditor",true);$("producteditor").scrollIntoView({behavior:"smooth"});
-}
-$("prodrows").addEventListener("click",e=>{const b=e.target.closest("[data-edit]");if(b)openProduct(products.find(p=>p.id===b.dataset.edit));});
-$("pfile").addEventListener("change",()=>{const f=$("pfile").files[0];if(f){$("imagepreview").src=URL.createObjectURL(f);show("imagepreview",true);}});
-$("prodform").addEventListener("submit",async e=>{
- e.preventDefault();try{
-  const id=$("pid").value;let image_url=products.find(p=>p.id===id)?.image_url||null;const f=$("pfile").files[0];
-  if(f){if(f.size>5*1024*1024)throw Error("La foto supera 5 MB.");if(!["image/jpeg","image/png","image/webp"].includes(f.type))throw Error("Formato foto non supportato.");
-   const ext=f.type==="image/png"?"png":f.type==="image/webp"?"webp":"jpg";const path=`${crypto.randomUUID()}.${ext}`;
-   const {error:upErr}=await db.storage.from("product-images").upload(path,f,{upsert:true,contentType:f.type});if(upErr)throw upErr;
-   image_url=db.storage.from("product-images").getPublicUrl(path).data.publicUrl;
-  }
-  const payload={name:$("pname").value.trim(),brand:$("pbrand").value.trim()||null,barcode:$("pbar").value.trim()||null,category_id:$("pcat").value||null,unit:$("punit").value.trim(),min_quantity:Number($("pmin").value||0),image_url};
-  const result=id?await db.from("products").update(payload).eq("id",id):await db.from("products").insert(payload);
-  if(result.error)throw result.error;show("producteditor",false);await refresh();notice("Prodotto salvato.");
- }catch(err){notice(err.message,true);}
-});
-$("moveform").addEventListener("submit",async e=>{
- e.preventDefault();try{const p=products.find(x=>x.id===$("mprod").value);if(!p)throw Error("Seleziona un prodotto.");
-  const payload={product_id:p.id,movement_type:$("mtype").value,quantity:Number($("mqty").value),unit:p.unit,note:$("mnote").value.trim()||null};
-  const {error}=await db.from("movements").insert(payload);if(error)throw error;$("moveform").reset();await refresh();notice("Movimento registrato.");
- }catch(err){notice(err.message,true);}
-});
-$("catform").addEventListener("submit",async e=>{e.preventDefault();try{const {error}=await db.from("categories").insert({name:$("catname").value.trim()});if(error)throw error;$("catform").reset();await refresh();notice("Categoria aggiunta.");}catch(err){notice(err.message,true);}});
-$("cats").addEventListener("click",async e=>{const b=e.target.closest("[data-renamecat]");if(!b)return;const c=categories.find(x=>x.id===b.dataset.renamecat);const name=prompt("Nuovo nome della categoria:",c?.name||"");if(!name?.trim())return;try{const {error}=await db.from("categories").update({name:name.trim()}).eq("id",c.id);if(error)throw error;await refresh();notice("Categoria rinominata.");}catch(err){notice(err.message,true);}});
-$("lookup").addEventListener("click",async()=>lookupBarcode($("lookupcode").value.trim()));
-async function lookupBarcode(code){
- if(!code){notice("Inserisci un codice a barre.",true);return;}
- $("lookupresults").textContent="Ricerca in corso…";
- try{const r=await fetch("https://world.openfoodfacts.org/api/v2/product/"+encodeURIComponent(code)+".json");const j=await r.json();if(j.status!==1)throw Error("Prodotto non trovato nel catalogo. Puoi inserirlo manualmente.");
-  const p=j.product||{};$("pname").value=p.product_name_it||p.product_name||"";$("pbrand").value=p.brands||"";$("pbar").value=code;
-  if(p.image_front_url){$("imagepreview").src=p.image_front_url;show("imagepreview",true);$("imagehint").textContent="Immagine dal catalogo esterno: per salvarla nel magazzino, carica una foto dalla galleria.";}
-  $("lookupresults").textContent="Dati trovati: controllali, poi premi “Nuovo prodotto” e salva manualmente.";
-  openProduct();$("pname").value=p.product_name_it||p.product_name||"";$("pbrand").value=p.brands||"";$("pbar").value=code;
- }catch(err){$("lookupresults").textContent=err.message;}
-}
-$("scan").addEventListener("click",async()=>{
- if(!window.Html5Qrcode){notice("Scanner non disponibile.",true);return;}
- show("reader",true);
- try{scanner=new Html5Qrcode("reader");await scanner.start({facingMode:"environment"},{fps:10,qrbox:{width:230,height:150}},async text=>{ $("lookupcode").value=text;await scanner.stop();scanner=null;show("reader",false);await lookupBarcode(text);},()=>{});}
- catch(err){notice("Fotocamera non disponibile. Verifica i permessi del browser e usa HTTPS.",true);show("reader",false);}
-});
-$("inviteform").addEventListener("submit",async e=>{
- e.preventDefault();try{const {data:{session}}=await db.auth.getSession();if(!session)throw Error("Sessione scaduta.");
-  const {data,error}=await db.functions.invoke("invite-manager",{body:{email:$("invemail").value.trim()}});if(error)throw error;
-  $("inviteform").reset();notice(data?.message||"Invito inviato.");
- }catch(err){notice(err.message||"Invito non riuscito.",true);}
-});
-async function loadUsers(){
- if(!isAdmin())return;const {data,error}=await db.from("profiles").select("id,email,role,active").order("email");if(error)throw error;
- $("users").innerHTML=(data||[]).map(u=>`<tr><td>${esc(u.email)}</td><td>${esc(u.role)}</td><td>${u.active?"Attivo":"Disattivato"}</td><td><div class="actions">${u.id!==user.id?`<button data-user-role="${esc(u.id)}" data-role="${u.role}">Cambia ruolo</button><button class="secondary" data-user-active="${esc(u.id)}" data-active="${u.active}">${u.active?"Disattiva":"Attiva"}</button>`:"—"}</div></td></tr>`).join("");
-}
-$("adminbtn").addEventListener("click",async()=>{try{await loadUsers();}catch(err){notice(err.message,true);}});
-$("users").addEventListener("click",async e=>{
- const roleBtn=e.target.closest("[data-user-role]"),activeBtn=e.target.closest("[data-user-active]");if(!roleBtn&&!activeBtn)return;
- try{if(roleBtn){const role=roleBtn.dataset.role==="admin"?"manager":"admin";if(!confirm("Impostare il ruolo "+role+"?"))return;const {error}=await db.from("profiles").update({role}).eq("id",roleBtn.dataset.userRole);if(error)throw error;}
-  if(activeBtn){const active=activeBtn.dataset.active!=="true";if(!confirm((active?"Attivare":"Disattivare")+" questo utente?"))return;const {error}=await db.from("profiles").update({active}).eq("id",activeBtn.dataset.userActive);if(error)throw error;}
-  await loadUsers();notice("Utenti aggiornati.");
- }catch(err){notice(err.message,true);}
-});
+(()=>{const URL="https://jiumbvwehwacscoirqyq.supabase.co",KEY="sb_publishable_bA7KqDqDv1bRsO8jdEkn4w_KG_kZGm-";const db=window.supabase.createClient(URL,KEY);const $=x=>document.getElementById(x);let user,profile,products=[],cats=[],moves=[],qr;
+const show=(id,on=true)=>$(id).classList.toggle("hidden",!on),admin=()=>profile?.role==="admin"&&profile.active,esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function notice(t,err=false){$("msg").textContent=t;$("msg").className="notice"+(err?" error":"");show("msg")}
+function loginNotice(t,err=false){$("loginmsg").textContent=t;$("loginmsg").className="notice"+(err?" error":"");show("loginmsg")}
+function tab(t){document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));$(t).classList.add("active");document.querySelectorAll("nav button[data-tab]").forEach(b=>b.classList.toggle("active",b.dataset.tab===t))}
+document.querySelectorAll("nav [data-tab]").forEach(b=>b.onclick=()=>tab(b.dataset.tab));
+$("loginform").onsubmit=async e=>{e.preventDefault();const {error}=await db.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});if(error)loginNotice(error.message,true)};
+$("forgot").onclick=async()=>{if(!$("email").value.trim())return loginNotice("Inserisci prima l'email.");const {error}=await db.auth.resetPasswordForEmail($("email").value.trim(),{redirectTo:location.href});loginNotice(error?"Errore: "+error.message:"Se l'email è autorizzata, riceverai il link di recupero.",!!error)};
+$("setpass").onsubmit=async e=>{e.preventDefault();const {error}=await db.auth.updateUser({password:$("newpass").value});if(error)loginNotice(error.message,true);else{show("setpass",false);show("loginform",true);loginNotice("Password impostata. Accedi con la nuova password.")}};
+$("logout").onclick=()=>db.auth.signOut();
+db.auth.onAuthStateChange(async(ev,s)=>{user=s?.user||null;if(ev==="PASSWORD_RECOVERY"||location.hash.includes("type=invite")){show("loginform",false);show("setpass",true)}if(user)await start();else{show("app",false);show("userbar",false);show("login",true)}});
+async function start(){let r=await db.from("profiles").select("*").eq("id",user.id).maybeSingle();if(r.error||!r.data?.active){await db.auth.signOut();loginNotice("Utente non autorizzato o disattivato.",true);return}profile=r.data;show("login",false);show("app",true);show("userbar",true);$("who").textContent=user.email+(admin()?" · Admin":" · Gestore");show("adminbtn",admin());show("addbox",admin());await refresh()}
+async function refresh(){let [a,b,c]=await Promise.all([db.from("categories").select("*").order("name"),db.from("products").select("*,categories(name)").order("name"),db.from("movements").select("*,products(name)").order("created_at",{ascending:false}).limit(150)]);if(a.error||b.error||c.error)return notice(a.error?.message||b.error?.message||c.error?.message,true);cats=a.data||[];products=b.data||[];moves=c.data||[];render();if(admin())loadUsers()}
+function render(){let low=products.filter(p=>+p.quantity<=+p.min_quantity);$("nprod").textContent=products.length;$("nlow").textContent=low.length;$("nmoves").textContent=moves.filter(m=>new Date(m.created_at).toDateString()===new Date().toDateString()).length;$("lowhome").innerHTML=low.map(p=>`<p><b>${esc(p.name)}</b> · ${p.quantity} ${esc(p.unit)} (minimo ${p.min_quantity})</p>`).join("")||"Nessun prodotto sotto scorta.";let q=$("search").value.toLowerCase();$("prodrows").innerHTML=products.filter(p=>(p.name+" "+(p.barcode||"")).toLowerCase().includes(q)).map(p=>`<tr><td>${esc(p.name)}<br><small>${esc(p.barcode||"")}</small></td><td>${esc(p.categories?.name||"—")}</td><td>${p.quantity} ${esc(p.unit)}</td><td>${p.min_quantity}</td><td>${admin()?`<button class="alt" data-edit="${p.id}">Modifica</button>`:""}</td></tr>`).join("")||'<tr><td colspan="5">Inventario vuoto.</td></tr>';$("mprod").innerHTML=products.map(p=>`<option value="${p.id}">${esc(p.name)} (${p.quantity} ${esc(p.unit)})</option>`).join("");$("pcat").innerHTML=cats.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join("");$("histrows").innerHTML=moves.map(m=>`<tr><td>${new Date(m.created_at).toLocaleString("it-IT")}</td><td>${esc(m.products?.name)}</td><td>${m.movement_type==="in"?"Carico":"Scarico"}</td><td>${m.quantity} ${esc(m.unit)}</td><td>${esc(m.note||"")}</td></tr>`).join("")||'<tr><td colspan="5">Nessun movimento.</td></tr>';$("buylist").innerHTML=low.map(p=>`<p>${esc(p.name)} — ${p.quantity} ${esc(p.unit)} (minimo ${p.min_quantity})</p>`).join("")||"Nessun acquisto necessario.";$("cats").innerHTML=cats.map(c=>`<span>${esc(c.name)} · </span>`).join("");document.querySelectorAll("[data-edit]").forEach(b=>b.onclick=()=>edit(b.dataset.edit))}
+$("search").oninput=render;$("addprod").onclick=()=>{resetProduct();show("prodcard");tab("inventory")};
+function resetProduct(){$("prodform").reset();$("pid").value="";$("punit").value="pezzi";$("prodtitle").textContent="Nuovo prodotto"}
+function edit(id){let p=products.find(x=>x.id===id);$("pid").value=p.id;$("pname").value=p.name;$("pcat").value=p.category_id||"";$("punit").value=p.unit;$("pbar").value=p.barcode||"";$("pmin").value=p.min_quantity;$("prodtitle").textContent="Modifica prodotto";show("prodcard");tab("inventory")}
+$("cancelprod").onclick=()=>{show("prodcard",false);resetProduct()};
+$("prodform").onsubmit=async e=>{e.preventDefault();let id=$("pid").value,p={name:$("pname").value.trim(),category_id:$("pcat").value||null,unit:$("punit").value.trim(),barcode:$("pbar").value.trim()||null,min_quantity:+$("pmin").value,updated_at:new Date().toISOString()};let r=id?await db.from("products").update(p).eq("id",id):await db.from("products").insert(p);if(r.error)return notice(r.error.message,true);show("prodcard",false);resetProduct();notice("Prodotto salvato.");refresh()};
+$("moveform").onsubmit=async e=>{e.preventDefault();let p=products.find(x=>x.id===$("mprod").value),n=+$("mqty").value;if(!p||n<=0)return notice("Quantità non valida.",true);if($("mtype").value==="out"&&n>+p.quantity)return notice("Scorta insufficiente.",true);let r=await db.from("movements").insert({product_id:p.id,movement_type:$("mtype").value,quantity:n,unit:p.unit,note:$("mnote").value.trim()||null});if(r.error)return notice(r.error.message,true);$("moveform").reset();notice("Movimento registrato.");refresh()};
+$("inviteform").onsubmit=async e=>{e.preventDefault();let r=await db.functions.invoke("invite-manager",{body:{email:$("invemail").value.trim()}});if(r.error||r.data?.error)return notice(r.data?.error||r.error.message,true);$("inviteform").reset();notice("Invito inviato a "+r.data.invited)};
+$("catform").onsubmit=async e=>{e.preventDefault();let r=await db.from("categories").insert({name:$("catname").value.trim()});if(r.error)return notice(r.error.message,true);$("catform").reset();refresh()};
+async function loadUsers(){let r=await db.from("profiles").select("*").order("created_at");if(r.error)return notice(r.error.message,true);$("users").innerHTML=r.data.map(u=>`<tr><td>${esc(u.email)}</td><td><select data-role="${u.id}"><option value="manager" ${u.role==="manager"?"selected":""}>Gestore</option><option value="admin" ${u.role==="admin"?"selected":""}>Admin</option></select></td><td>${u.active?"Attivo":"Disattivato"}</td><td><button class="alt" data-save="${u.id}">Salva</button><button class="red" data-active="${u.id}">${u.active?"Disattiva":"Riattiva"}</button></td></tr>`).join("");document.querySelectorAll("[data-save]").forEach(b=>b.onclick=async()=>{let id=b.dataset.save,role=document.querySelector(`[data-role="${id}"]`).value;let x=await db.from("profiles").update({role}).eq("id",id);if(x.error)notice(x.error.message,true);else loadUsers()});document.querySelectorAll("[data-active]").forEach(b=>b.onclick=async()=>{let id=b.dataset.active,u=r.data.find(x=>x.id===id);if(id===user.id)return notice("Non puoi disattivare il tuo account qui.",true);let x=await db.from("profiles").update({active:!u.active}).eq("id",id);if(x.error)notice(x.error.message,true);else loadUsers()})}
+$("scan").onclick=async()=>{show("reader");try{if(!qr)qr=new Html5Qrcode("reader");await qr.start({facingMode:"environment"},{fps:10,qrbox:{width:230,height:120}},code=>{$("pbar").value=code;qr.stop().then(()=>show("reader",false))},()=>{})}catch(e){notice("Fotocamera non disponibile: autorizza la camera e apri il sito in HTTPS.",true);show("reader",false)}};
+$("lookup").onclick=async()=>{let code=$("pbar").value.trim();if(!code)return notice("Inserisci o scansiona prima il barcode.",true);try{let r=await fetch("https://world.openfoodfacts.org/api/v2/product/"+encodeURIComponent(code)+".json"),j=await r.json();if(j.status===1)$("pname").value=j.product.product_name_it||j.product.product_name||$("pname").value;notice(j.status===1?"Nome trovato: controllalo prima di salvare.":"Non trovato: inserisci il nome manualmente.",j.status!==1)}catch(e){notice("Ricerca online non disponibile.",true)}};
+db.auth.getSession().then(({data})=>{if(data.session)start()});
 })();
-</script>
-</body>
-</html>
+</script></body></html>
