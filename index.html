@@ -119,6 +119,43 @@ nav{min-width:0}
  .move-choice{grid-template-columns:minmax(0,1fr)}
  .user-card-top{flex-direction:column}
 }
+
+/* Nuovo design pulito delle schede prodotto */
+#prodrows.product-grid,#archivedRows.product-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:14px}
+#prodrows .product-card,#archivedRows .product-card{
+ display:grid;grid-template-columns:64px minmax(0,1fr);grid-template-rows:auto auto;
+ gap:12px;padding:14px;background:#fff;border:1px solid #e3ebe6;border-radius:14px;
+ box-shadow:0 3px 12px #183d3009;align-items:start;min-width:0;transition:box-shadow .16s,border-color .16s
+}
+#prodrows .product-card:hover{border-color:#c8d9cf;box-shadow:0 5px 16px #183d3012}
+#prodrows .product-photo{grid-column:1;grid-row:1;width:64px;height:64px;flex-basis:64px;border-radius:12px;background:#f1f5f2;color:#8a9b91;font-size:25px}
+#prodrows .product-info,#archivedRows .product-info{grid-column:2;grid-row:1;display:flex;flex-direction:column;gap:3px;min-width:0;width:100%}
+#prodrows .product-title,#archivedRows .product-title{font-size:15px;font-weight:750;line-height:1.3;color:#1c3028;overflow-wrap:anywhere}
+#prodrows .product-brand,#prodrows .product-category{font-size:11px;line-height:1.35;margin:0;color:#77857e}
+#prodrows .stock-line{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:2px 0 0}
+#prodrows .stock-metric{padding:9px 10px;border:1px solid #e4ece7;border-radius:10px;background:#f5f8f6;gap:4px}
+#prodrows .stock-metric.minimum{background:#faf9f6;border-color:#eee9df}
+#prodrows .stock-metric>span{font-size:10px;letter-spacing:.45px;color:#718078}
+#prodrows .stock-metric>strong{font-size:20px;line-height:1.1;color:#176b57}
+#prodrows .stock-metric.minimum>strong{color:#48584f}
+#prodrows .product-actions,#archivedRows .product-actions{
+ grid-column:1/-1;grid-row:2;display:flex;flex-direction:row;align-items:center;justify-content:flex-end;
+ gap:7px;min-width:0;width:100%;padding-top:10px;border-top:1px solid #edf1ee
+}
+#prodrows .product-actions button,#archivedRows .product-actions button{margin:0;min-height:36px}
+#prodrows .product-actions .edit-product{width:38px;height:36px;padding:0;border-radius:9px;font-size:17px}
+#prodrows .product-actions .archive-product,#archivedRows .product-actions .restore-product{padding:0 13px;border-radius:9px}
+#prodrows .product-actions .delete-product{width:36px;height:36px;border-radius:9px}
+#archivedRows .product-card{grid-template-columns:minmax(0,1fr);gap:10px}
+#archivedRows .product-info{grid-column:1;grid-row:1}
+#archivedRows .stock-line{display:flex;gap:7px;align-items:baseline;margin:3px 0 0}
+@media(max-width:600px){
+ #prodrows.product-grid,#archivedRows.product-grid{grid-template-columns:minmax(0,1fr);gap:10px}
+ #prodrows .product-card,#archivedRows .product-card{padding:13px;gap:10px}
+ #prodrows .product-photo{width:58px;height:58px}
+ #prodrows .stock-metric{padding:8px 9px}
+ #prodrows .product-actions{padding-top:9px}
+}
 </style></head><body>
 <header><div class="brand-head"><img class="brand-icon" src="./app-icon.svg" alt=""><div><h1>SCORTE CHINELLATO MANAGER</h1><small>Inventario condiviso</small></div></div><div id="userbar" class="hidden userbar"><span id="who"></span><button type="button" class="settings-trigger" id="settingsToggle" aria-label="Impostazioni" title="Impostazioni">⚙</button><button class="alt" id="logout">Esci</button><div id="settingsPanel" class="settings-panel hidden"><label for="themeSelect">Colore applicazione</label><select id="themeSelect" aria-label="Scegli colore applicazione"><option value="verde">Verde</option><option value="blu">Blu</option><option value="viola">Viola</option><option value="arancio">Arancio</option><option value="rosa">Rosa</option></select></div></div></header>
 <main>
