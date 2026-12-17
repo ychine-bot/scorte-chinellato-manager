@@ -33,6 +33,92 @@
  .stock-line{gap:6px}
  .stock-metric{padding:7px}
 }
+
+/* Ottimizzazione responsive globale: tutte le sezioni */
+html{width:100%;overflow-x:hidden;-webkit-text-size-adjust:100%}
+body{min-width:320px;overflow-x:hidden}
+main,#app,.tab,.card{min-width:0}
+button,input,select{max-width:100%;touch-action:manipulation}
+button{min-height:40px}
+input,select{min-height:42px}
+img,svg{max-width:100%}
+.tablewrap{-webkit-overflow-scrolling:touch}
+nav{min-width:0}
+@media(max-width:700px){
+ header{padding:13px 14px;align-items:center}
+ .brand-head{min-width:0;gap:9px}
+ .brand-head>div{min-width:0}
+ h1{font-size:clamp(17px,5vw,22px);line-height:1.15;overflow-wrap:anywhere}
+ header small{font-size:12px}
+ .brand-icon{width:42px;height:42px;flex-basis:42px}
+ .userbar{width:100%;justify-content:flex-end}
+ #who{margin-right:auto;min-width:0;overflow-wrap:anywhere;font-size:12px}
+ main{width:100%;margin:12px auto;padding:0 10px}
+ .card{padding:13px;border-radius:11px}
+ h2{font-size:17px}
+ #login{width:100%;margin:18px auto!important}
+ #loginform button,#setpass button{width:100%;margin:5px 0}
+ nav{display:flex;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;gap:6px;padding:2px 1px 9px;margin:0 -1px 10px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+ nav button{flex:0 0 auto;white-space:nowrap;margin:0;padding:9px 12px;font-size:13px;min-height:40px}
+ .stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .stat{padding:11px;font-size:13px}
+ .stat strong{font-size:23px}
+ .inventory-head{display:block;margin-bottom:12px}
+ .inventory-head h2{font-size:20px}
+ .inventory-actions{display:flex;width:100%;flex-direction:column;align-items:stretch;gap:8px;margin-top:12px}
+ .search-tools{display:flex;width:100%;flex-direction:column;align-items:stretch;gap:7px}
+ .search-tools input,.search-tools select,.search-tools button{width:100%;max-width:none}
+ #addbox,#addbox button{width:100%;margin:0}
+ .product-grid{grid-template-columns:minmax(0,1fr);gap:9px}
+ .product-card{width:100%;min-width:0}
+ .category-row{gap:8px}
+ .category-tools{width:100%;min-width:0;flex-wrap:wrap}
+ .category-tools select{min-width:0;flex:1 1 130px}
+ #catform{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+ #catform>div{min-width:0;width:100%}
+ #catform button{width:100%;margin:0}
+ .grid{grid-template-columns:minmax(0,1fr);gap:11px}
+ .row{align-items:stretch}
+ .row>div{min-width:0;width:100%}
+ .row button{margin:0}
+ .product-modal{width:100%;max-height:calc(100dvh - 16px);padding:14px}
+ .product-modal .grid{grid-template-columns:minmax(0,1fr)}
+ .modal-backdrop{padding:8px;align-items:flex-start}
+ .modal-heading h2{font-size:20px}
+ .form-footer{display:grid;grid-template-columns:minmax(0,1fr);gap:7px}
+ .form-footer button{width:100%;margin:0}
+ .move-choice{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ .move-option{min-width:0;justify-content:center;padding:11px 6px}
+ .qty-control{width:100%;gap:7px}
+ .qty-step{flex:0 0 42px;width:42px;height:42px}
+ #moveform>button{width:100%;margin:0}
+ .tablewrap{width:100%;overflow-x:auto}
+ table{min-width:590px;font-size:13px}
+ td,th{padding:8px 7px;white-space:normal}
+ #admin .tablewrap table{min-width:560px}
+ .user-list{grid-template-columns:minmax(0,1fr)}
+ .user-card{min-width:0;padding:12px}
+ .user-settings{flex-wrap:wrap;gap:7px}
+ .user-settings select{max-width:none;flex:1;min-width:0}
+ .user-actions{max-width:none;width:100%;gap:6px}
+ .user-actions button{min-height:38px}
+ .usage-grid{grid-template-columns:minmax(0,1fr)}
+ .settings-panel{right:0;max-width:calc(100vw - 24px)}
+ .category-panel,.admin-accordion{padding:13px!important}
+ .notice{overflow-wrap:anywhere}
+}
+@media(max-width:380px){
+ main{padding:0 8px}
+ .card{padding:11px}
+ .product-card{padding:10px;gap:8px}
+ .product-card{grid-template-columns:52px minmax(0,1fr)}
+ .product-photo{width:52px;height:52px}
+ .stock-metric>strong{font-size:17px}
+ .product-actions{gap:5px}
+ .product-actions .archive-product{padding:0 9px}
+ .move-choice{grid-template-columns:minmax(0,1fr)}
+ .user-card-top{flex-direction:column}
+}
 </style></head><body>
 <header><div class="brand-head"><img class="brand-icon" src="./app-icon.svg" alt=""><div><h1>SCORTE CHINELLATO MANAGER</h1><small>Inventario condiviso</small></div></div><div id="userbar" class="hidden userbar"><span id="who"></span><button type="button" class="settings-trigger" id="settingsToggle" aria-label="Impostazioni" title="Impostazioni">⚙</button><button class="alt" id="logout">Esci</button><div id="settingsPanel" class="settings-panel hidden"><label for="themeSelect">Colore applicazione</label><select id="themeSelect" aria-label="Scegli colore applicazione"><option value="verde">Verde</option><option value="blu">Blu</option><option value="viola">Viola</option><option value="arancio">Arancio</option><option value="rosa">Rosa</option></select></div></div></header>
 <main>
