@@ -219,6 +219,40 @@ nav{min-width:0}
  main{max-width:1180px;width:100%;padding-left:18px;padding-right:18px}
  #prodrows.product-grid{grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
 }
+
+/* Adattamento orientamento verticale/orizzontale per tutta l'app */
+@media (orientation:landscape) and (max-height:600px){
+ html,body{width:100%;max-width:100%;overflow-x:hidden}
+ main{width:100%;max-width:100%;padding-left:14px;padding-right:14px}
+ header{padding:10px 14px;gap:10px}
+ nav{max-width:100%;overflow-x:auto;flex-wrap:nowrap}
+ .card{min-width:0}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .stats{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+ .product-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,310px),1fr));gap:8px}
+ .product-card{min-width:0}
+ .row{flex-wrap:wrap}
+ .row>div{min-width:0}
+ .tablewrap{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+ table{min-width:560px}
+ .product-modal{width:min(900px,calc(100vw - 24px));max-height:calc(100dvh - 16px);overflow-y:auto}
+ .modal-backdrop{padding:8px;align-items:flex-start;overflow-y:auto}
+ .admin-accordion-content,.settings-panel{max-width:100%;min-width:0}
+ input,select,textarea{max-width:100%;min-width:0}
+}
+@media (orientation:landscape) and (min-width:700px){
+ main{max-width:1180px;padding-left:18px;padding-right:18px}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .product-grid{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+}
+@media (orientation:portrait) and (max-width:700px){
+ main{width:100%;max-width:100%;padding-left:10px;padding-right:10px}
+ .grid{grid-template-columns:minmax(0,1fr)}
+ .product-grid{grid-template-columns:minmax(0,1fr)}
+ .tablewrap{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+ .modal-backdrop{padding:8px}
+ .product-modal{width:100%;max-height:calc(100dvh - 16px);overflow-y:auto}
+}
 </style></head><body>
 <header><div class="brand-head"><img class="brand-icon" src="./app-icon.svg" alt=""><div><h1>SCORTE CHINELLATO MANAGER</h1><small>Inventario condiviso</small></div></div><div id="userbar" class="hidden userbar"><span id="who"></span><button type="button" class="settings-trigger" id="settingsToggle" aria-label="Impostazioni" title="Impostazioni">⚙</button><button class="alt" id="logout">Esci</button><div id="settingsPanel" class="settings-panel hidden"><label for="themeSelect">Colore applicazione</label><select id="themeSelect" aria-label="Scegli colore applicazione"><option value="verde">Verde</option><option value="blu">Blu</option><option value="viola">Viola</option><option value="arancio">Arancio</option><option value="rosa">Rosa</option></select></div></div></header>
 <main>
