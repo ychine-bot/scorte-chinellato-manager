@@ -193,6 +193,32 @@ nav{min-width:0}
  #prodrows .product-actions button{width:29px;min-width:29px;max-width:29px;height:28px;min-height:28px}
  #prodrows .product-actions .archive-product{width:29px;padding:0}
 }
+
+/* Tipografia leggermente più leggibile e layout fluido anche in orizzontale */
+#prodrows .product-title{font-size:14px;line-height:1.25}
+#prodrows .product-brand,#prodrows .product-category{font-size:11px;line-height:1.3}
+#prodrows .stock-metric>span{font-size:10px}
+#prodrows .stock-metric>strong{font-size:14px}
+#prodrows .stock-metric>strong small{font-size:10px}
+@media(max-width:600px){
+ #prodrows .product-title{font-size:13px}
+ #prodrows .product-brand,#prodrows .product-category{font-size:10.5px}
+ #prodrows .stock-metric>span{font-size:9px}
+ #prodrows .stock-metric>strong{font-size:13px}
+}
+@media (orientation:landscape) and (max-height:600px){
+ main{max-width:100%;padding-left:14px;padding-right:14px}
+ #prodrows.product-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:7px}
+ #prodrows .product-card{padding:7px 9px;grid-template-columns:40px minmax(0,1fr) 32px;gap:8px}
+ #prodrows .product-photo{width:40px;height:40px;flex-basis:40px}
+ #prodrows .product-title{font-size:13px}
+ #prodrows .product-brand,#prodrows .product-category{font-size:10px}
+ #prodrows .stock-line{gap:9px}
+}
+@media (orientation:landscape) and (min-width:700px){
+ main{max-width:1180px;width:100%;padding-left:18px;padding-right:18px}
+ #prodrows.product-grid{grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
+}
 </style></head><body>
 <header><div class="brand-head"><img class="brand-icon" src="./app-icon.svg" alt=""><div><h1>SCORTE CHINELLATO MANAGER</h1><small>Inventario condiviso</small></div></div><div id="userbar" class="hidden userbar"><span id="who"></span><button type="button" class="settings-trigger" id="settingsToggle" aria-label="Impostazioni" title="Impostazioni">⚙</button><button class="alt" id="logout">Esci</button><div id="settingsPanel" class="settings-panel hidden"><label for="themeSelect">Colore applicazione</label><select id="themeSelect" aria-label="Scegli colore applicazione"><option value="verde">Verde</option><option value="blu">Blu</option><option value="viola">Viola</option><option value="arancio">Arancio</option><option value="rosa">Rosa</option></select></div></div></header>
 <main>
