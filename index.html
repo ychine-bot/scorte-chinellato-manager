@@ -375,7 +375,58 @@ main{max-width:1160px!important;margin:25px auto!important}
 @media(max-width:760px){body>header{min-height:90px;padding:15px}.brand-icon{width:46px!important;height:46px!important}.brand-head{gap:10px!important}#login{margin:26px 10px!important;padding:25px 20px!important}main{margin:14px auto!important;padding:0 10px!important}#app>nav{position:relative;top:auto;display:flex;flex-wrap:nowrap;overflow-x:auto;border-radius:13px;padding:7px}#app>nav button{flex:0 0 auto;white-space:nowrap;padding:10px 12px}#app .card{padding:15px!important}#home{gap:12px}#home .dashboard-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;padding:12px;border-radius:17px}#home .stat{min-height:96px;padding:12px;border-radius:12px}#home .stat strong{font-size:26px}}
 @media(max-width:360px){#login{padding:21px 16px!important}#home .stat{padding:10px 8px;font-size:11px}#home .stat strong{font-size:23px}}
 @media(prefers-reduced-motion:no-preference){#home .stat{transition:transform .18s ease,background .18s ease}#home .stat:hover{transform:translateY(-3px);background:#ffffff26}}
-</style></head><body>
+</style>
+<style id="chinellato-motion-redesign">
+:root{--ink:#172b25;--surface:#fff;--line:#dce8e1;--glow:color-mix(in srgb,var(--accent) 18%,transparent)}
+html{scroll-behavior:smooth}
+body{min-height:100vh;background:radial-gradient(ellipse at 12% 4%,color-mix(in srgb,var(--accent) 13%,transparent),transparent 34%),radial-gradient(ellipse at 92% 18%,#dcefe5 0,transparent 28%),linear-gradient(145deg,#f5f8f5,#edf3ef 55%,#f8faf8);color:var(--ink)}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:.34;background-image:radial-gradient(#9bb9a8 1px,transparent 1px);background-size:24px 24px;mask-image:linear-gradient(to bottom,#000,transparent 75%)}
+header{position:relative;isolation:isolate;overflow:visible;padding:clamp(17px,3vw,26px) max(18px,calc((100vw - 1100px)/2));background:linear-gradient(112deg,#0d3029 0%,var(--accent-dark) 58%,color-mix(in srgb,var(--accent) 78%,#123d35));box-shadow:0 12px 34px #123d3528}
+header:before{content:"";position:absolute;z-index:-1;width:380px;height:380px;right:5%;top:-290px;border:1px solid #ffffff20;border-radius:50%;box-shadow:0 0 0 35px #ffffff08,0 0 0 75px #ffffff05;animation:ambient-drift 13s ease-in-out infinite alternate}
+header:after{content:"";position:absolute;z-index:-1;left:0;right:0;bottom:0;height:1px;background:linear-gradient(90deg,transparent,#ffffff70,transparent)}
+.brand-head{gap:15px}.brand-icon{width:58px;height:58px;flex-basis:58px;border:1px solid #ffffff50;border-radius:17px;box-shadow:0 8px 24px #0003;animation:logo-arrive .8s cubic-bezier(.2,.8,.2,1) both}
+.brand-head h1{letter-spacing:.045em;font-size:clamp(18px,3vw,25px);text-shadow:0 2px 12px #0002}.brand-head small{display:block;margin-top:3px;color:#d4e9df;letter-spacing:.04em}
+main{max-width:1140px;padding:0 18px;margin:clamp(20px,4vw,36px) auto}
+#login{position:relative;overflow:hidden;margin:clamp(34px,8vh,82px) auto!important;padding:clamp(23px,4vw,38px);border:1px solid #ffffffd9;border-radius:24px;background:linear-gradient(145deg,#ffffffed,#f8fcf9e8);box-shadow:0 24px 70px #173e2a18,0 3px 12px #173e2a0a;animation:card-arrive .75s cubic-bezier(.2,.8,.2,1) both}
+#login:before{content:"";position:absolute;top:0;left:0;right:0;height:5px;background:linear-gradient(90deg,var(--accent-dark),var(--accent),#a8d7b8,var(--accent));background-size:220% 100%;animation:gradient-flow 7s linear infinite}
+#login h2{font-size:clamp(23px,4vw,29px);letter-spacing:-.035em;margin:4px 0 9px;color:var(--accent-dark)}
+#login .muted{line-height:1.55;margin-bottom:24px}
+#loginform input,#setpass input{min-height:47px;border-radius:11px;background:#fff;border-color:#d5e2da;transition:border-color .2s,box-shadow .2s,transform .2s}
+input:focus,select:focus{outline:none;border-color:var(--accent)!important;box-shadow:0 0 0 4px var(--glow);transform:translateY(-1px)}
+button{border-radius:10px;box-shadow:0 2px 5px #143d2b12;transition:transform .18s ease,box-shadow .18s ease,filter .18s ease}
+button:hover{transform:translateY(-2px);box-shadow:0 7px 16px #143d2b20;filter:saturate(1.08)}
+button:active{transform:translateY(0) scale(.98)}
+#loginform button:first-of-type,#setpass button{padding:12px 19px;background:linear-gradient(135deg,var(--accent),var(--accent-dark));box-shadow:0 7px 16px var(--glow)}
+#app nav{position:sticky;top:8px;z-index:20;padding:8px;margin:0 0 18px;border:1px solid #ffffffd9;border-radius:15px;background:#f9fcfaeF;backdrop-filter:blur(16px);box-shadow:0 8px 28px #173e2a12;gap:6px}
+#app nav button{border:1px solid transparent;border-radius:9px;padding:10px 13px;background:transparent;color:#365347;transition:background .2s,color .2s,transform .2s,box-shadow .2s}
+#app nav button:hover{background:var(--accent-soft);box-shadow:none}
+#app nav button.active{background:linear-gradient(135deg,var(--accent),var(--accent-dark));color:#fff;box-shadow:0 5px 13px var(--glow)}
+.card{border:1px solid var(--line);border-radius:17px;padding:clamp(15px,2.2vw,21px);background:linear-gradient(145deg,#fff,#fcfefd);box-shadow:0 5px 18px #183d3009;transition:border-color .22s,box-shadow .22s,transform .22s}
+#app .card:hover{border-color:color-mix(in srgb,var(--accent) 24%,var(--line));box-shadow:0 10px 26px #183d3010}
+.dashboard-stats .stat{position:relative;overflow:hidden;min-height:112px;padding:17px;border-radius:16px;border:1px solid #dfeae3;background:linear-gradient(145deg,#fff,#f2f8f4);box-shadow:0 5px 16px #183d300a;animation:stat-rise .65s both}
+.dashboard-stats .stat:nth-child(2){animation-delay:.08s}.dashboard-stats .stat:nth-child(3){animation-delay:.16s}.dashboard-stats .stat:nth-child(4){animation-delay:.24s}
+.dashboard-stats .stat:after{content:"";position:absolute;width:85px;height:85px;right:-33px;top:-36px;border-radius:50%;background:var(--glow)}
+.dashboard-stats .stat strong{position:relative;z-index:1;margin-top:9px;font-size:clamp(25px,3vw,32px);letter-spacing:-.04em;color:var(--accent-dark)}
+.dashboard-alerts{border-top:3px solid var(--accent)}
+.product-card{border-radius:15px;background:linear-gradient(145deg,#fff,#fbfdfb);box-shadow:0 5px 17px #183d300d;transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+.product-card:hover{transform:translateY(-3px);box-shadow:0 13px 25px #183d3016;border-color:color-mix(in srgb,var(--accent) 38%,var(--line))}
+.product-photo{border:1px solid #e3ece6;border-radius:12px}
+.stock-metric{border-radius:10px}
+.modal-backdrop,.assistant-backdrop{backdrop-filter:blur(5px);animation:veil-in .2s ease both}
+.product-modal,.assistant-box{border:1px solid #ffffffc9;border-radius:20px;box-shadow:0 28px 90px #071d1680;animation:modal-arrive .28s cubic-bezier(.2,.8,.2,1) both}
+.settings-panel{border-radius:14px;box-shadow:0 18px 45px #071d1630;animation:modal-arrive .2s ease both}
+.notice{border:1px solid #d7e9dd;border-radius:11px}
+@keyframes ambient-drift{from{transform:translate3d(-18px,0,0) scale(.96)}to{transform:translate3d(22px,18px,0) scale(1.05)}}
+@keyframes logo-arrive{from{opacity:0;transform:translateY(-9px) rotate(-5deg)}to{opacity:1;transform:translateY(0) rotate(0)}}
+@keyframes card-arrive{from{opacity:0;transform:translateY(16px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes stat-rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes gradient-flow{to{background-position:220% 0}}
+@keyframes veil-in{from{opacity:0}to{opacity:1}}
+@keyframes modal-arrive{from{opacity:0;transform:translateY(10px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:600px){header{padding:15px 16px}.brand-icon{width:48px;height:48px;flex-basis:48px}#app nav{top:4px;overflow-x:auto;flex-wrap:nowrap;scrollbar-width:thin}#app nav button{flex:0 0 auto;padding:9px 11px}.dashboard-stats .stat{min-height:100px;padding:13px}#login{border-radius:19px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+</style>
+</head><body>
 <header><div class="brand-head"><img class="brand-icon" src="./app-icon.svg" alt=""><div><h1>SCORTE CHINELLATO MANAGER</h1><small>Inventario condiviso</small></div></div><div id="userbar" class="hidden userbar"><span id="who"></span><button type="button" class="settings-trigger" id="settingsToggle" aria-label="Impostazioni" title="Impostazioni">⚙</button><button type="button" class="settings-trigger" id="assistantToggle" aria-label="Assistente scorte" title="Assistente scorte">✨</button><button class="alt" id="logout">Esci</button><div id="settingsPanel" class="settings-panel hidden"><label for="themeSelect">Colore applicazione</label><select id="themeSelect" aria-label="Scegli colore applicazione"><option value="verde">Verde</option><option value="blu">Blu</option><option value="viola">Viola</option><option value="arancio">Arancio</option><option value="rosa">Rosa</option></select></div></div></header>
 <div id="assistantModal" class="assistant-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="assistantTitle"><div class="assistant-box"><div class="assistant-head"><div><div class="eyebrow">ASSISTENTE MAGAZZINO</div><h2 id="assistantTitle">✨ Scorte Chinellato</h2></div><button type="button" class="alt" id="assistantClose">✕</button></div><div id="assistantLog" class="assistant-log" aria-live="polite"><div class="assistant-bubble bot">Ciao! Posso aiutarti a consultare le scorte, i prodotti e i movimenti. Puoi scrivere oppure usare il microfono. Prova: «Quanto sugo abbiamo?»</div></div><form id="assistantForm"><div class="assistant-controls"><input id="assistantInput" autocomplete="off" placeholder="Scrivi una domanda sulle scorte…"><button type="submit">Invia</button><button type="button" class="alt" id="assistantMic">🎤</button><button type="button" class="alt" id="assistantSpeak">🔊</button></div></form><p class="assistant-hint" id="assistantHint">Risposte basate sui dati del magazzino caricati dall'app. Nessun servizio AI a pagamento.</p></div></div><main>
 <section id="login" class="card" style="max-width:450px;margin:40px auto"><h2>Accesso gestori</h2><p class="muted">Solo utenti invitati dall'amministratore. Non è disponibile la registrazione pubblica.</p><div id="loginmsg" class="notice hidden"></div>
