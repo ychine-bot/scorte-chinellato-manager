@@ -430,6 +430,15 @@ button:active{transform:translateY(0) scale(.98)}
 #home .dashboard-stats .stat strong{display:block;margin-top:5px!important;color:#103e30!important;font-size:25px!important;font-weight:850!important;line-height:1.1!important}
 @media(max-width:600px){#home .dashboard-stats{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}#home .dashboard-stats .stat{min-height:72px!important;padding:9px 10px!important;font-size:12px!important}#home .dashboard-stats .stat strong{font-size:22px!important}}
 </style>
+<style id="chinellato-nav-and-stats-tune">
+/* Etichette dei quattro indicatori leggermente più grandi */
+#home .dashboard-stats .stat{font-size:14px!important;line-height:1.35!important}
+@media(max-width:600px){#home .dashboard-stats .stat{font-size:13px!important}}
+/* Barra di navigazione subito a ridosso dell'area contenuti */
+#app>nav{position:sticky!important;top:0!important;margin-top:0!important;margin-bottom:12px!important;z-index:40!important}
+#app>nav button{font-size:14px!important}
+@media(max-width:600px){#app>nav{top:0!important;margin-bottom:10px!important;padding:7px!important}}
+</style>
 </head><body>
 <header><div class="brand-head"><img class="brand-icon" src="./app-icon.svg" alt=""><div><h1>SCORTE CHINELLATO MANAGER</h1><small>Inventario condiviso</small></div></div><div id="userbar" class="hidden userbar"><span id="who"></span><button type="button" class="settings-trigger" id="settingsToggle" aria-label="Impostazioni" title="Impostazioni">⚙</button><button type="button" class="settings-trigger" id="assistantToggle" aria-label="Assistente scorte" title="Assistente scorte">✨</button><button class="alt" id="logout">Esci</button><div id="settingsPanel" class="settings-panel hidden"><label for="themeSelect">Colore applicazione</label><select id="themeSelect" aria-label="Scegli colore applicazione"><option value="verde">Verde</option><option value="blu">Blu</option><option value="viola">Viola</option><option value="arancio">Arancio</option><option value="rosa">Rosa</option></select></div></div></header>
 <div id="assistantModal" class="assistant-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="assistantTitle"><div class="assistant-box"><div class="assistant-head"><div><div class="eyebrow">ASSISTENTE MAGAZZINO</div><h2 id="assistantTitle">✨ Scorte Chinellato</h2></div><button type="button" class="alt" id="assistantClose">✕</button></div><div id="assistantLog" class="assistant-log" aria-live="polite"><div class="assistant-bubble bot">Ciao! Posso aiutarti a consultare le scorte, i prodotti e i movimenti. Puoi scrivere oppure usare il microfono. Prova: «Quanto sugo abbiamo?»</div></div><form id="assistantForm"><div class="assistant-controls"><input id="assistantInput" autocomplete="off" placeholder="Scrivi una domanda sulle scorte…"><button type="submit">Invia</button><button type="button" class="alt" id="assistantMic">🎤</button><button type="button" class="alt" id="assistantSpeak">🔊</button></div></form><p class="assistant-hint" id="assistantHint">Risposte basate sui dati del magazzino caricati dall'app. Nessun servizio AI a pagamento.</p></div></div><main>
