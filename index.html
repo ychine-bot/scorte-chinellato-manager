@@ -439,6 +439,67 @@ button:active{transform:translateY(0) scale(.98)}
 #app>nav button{font-size:14px!important}
 @media(max-width:600px){#app>nav{top:0!important;margin-bottom:10px!important;padding:7px!important}}
 </style>
+
+<style id="mobile-layout-fix">
+/* Navigazione e spaziature uniformi su smartphone */
+@media (max-width: 640px) {
+  html, body { max-width: 100%; overflow-x: hidden; }
+  main { width: 100%; margin: 12px auto; padding-left: 12px; padding-right: 12px; }
+  header { gap: 10px; padding: 14px 12px !important; align-items: center; }
+  .brand-head { min-width: 0; flex: 1 1 220px; gap: 9px; }
+  .brand-head h1 { font-size: clamp(16px, 4.2vw, 20px); line-height: 1.15; overflow-wrap: anywhere; }
+  .brand-head small { font-size: 11px; }
+  .userbar { min-width: 0; gap: 6px; justify-content: flex-end; }
+  .userbar #who { flex: 1 0 100%; text-align: right; font-size: 12px; }
+
+  #app > nav {
+    position: static !important;
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 7px !important;
+    width: 100%;
+    padding: 8px !important;
+    margin: 0 0 14px !important;
+    overflow: visible !important;
+    flex-wrap: initial !important;
+    border-radius: 13px !important;
+  }
+  #app > nav button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    margin: 0 !important;
+    padding: 8px 6px !important;
+    text-align: center;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    line-height: 1.2;
+    font-size: 12px !important;
+  }
+  #app > nav button:last-child:nth-child(odd) { grid-column: 1 / -1; }
+
+  .card { padding: 14px; }
+  .row { align-items: stretch; }
+  .row > div { min-width: 0; }
+  .category-row { gap: 8px; }
+  .category-tools { width: 100%; min-width: 0; flex-wrap: wrap; }
+  .category-tools select { min-width: 0; flex: 1 1 130px; }
+  .history-filters { gap: 8px; }
+  .history-filters > div { min-width: 0; }
+  .buy-actions { width: 100%; }
+  .buy-actions button { min-width: 0; }
+  .product-card { min-width: 0; }
+  .product-actions { min-width: 0; }
+  input, select, button { max-width: 100%; }
+}
+@media (min-width: 641px) {
+  #app > nav { display: flex; flex-wrap: wrap; overflow: visible; }
+}
+</style>
+
 </head><body>
 <header><div class="brand-head"><img class="brand-icon" src="./app-icon.svg" alt=""><div><h1>SCORTE CHINELLATO MANAGER</h1><small>Inventario condiviso</small></div></div><div id="userbar" class="hidden userbar"><span id="who"></span><button type="button" class="settings-trigger" id="settingsToggle" aria-label="Impostazioni" title="Impostazioni">⚙</button><button type="button" class="settings-trigger" id="assistantToggle" aria-label="Assistente scorte" title="Assistente scorte">✨</button><button class="alt" id="logout">Esci</button><div id="settingsPanel" class="settings-panel hidden"><label for="themeSelect">Colore applicazione</label><select id="themeSelect" aria-label="Scegli colore applicazione"><option value="verde">Verde</option><option value="blu">Blu</option><option value="viola">Viola</option><option value="arancio">Arancio</option><option value="rosa">Rosa</option></select></div></div></header>
 <div id="assistantModal" class="assistant-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="assistantTitle"><div class="assistant-box"><div class="assistant-head"><div><div class="eyebrow">ASSISTENTE MAGAZZINO</div><h2 id="assistantTitle">✨ Scorte Chinellato</h2></div><button type="button" class="alt" id="assistantClose">✕</button></div><div id="assistantLog" class="assistant-log" aria-live="polite"><div class="assistant-bubble bot">Ciao! Posso aiutarti a consultare le scorte, i prodotti e i movimenti. Puoi scrivere oppure usare il microfono. Prova: «Quanto sugo abbiamo?»</div></div><form id="assistantForm"><div class="assistant-controls"><input id="assistantInput" autocomplete="off" placeholder="Scrivi una domanda sulle scorte…"><button type="submit">Invia</button><button type="button" class="alt" id="assistantMic">🎤</button><button type="button" class="alt" id="assistantSpeak">🔊</button></div></form><p class="assistant-hint" id="assistantHint">Risposte basate sui dati del magazzino caricati dall'app. Nessun servizio AI a pagamento.</p></div></div><main>
