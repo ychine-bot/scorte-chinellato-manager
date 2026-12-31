@@ -872,6 +872,118 @@ body:not([data-theme="scuro"]) #app .tab .empty-inventory,
 body:not([data-theme="scuro"]) #app .tab .product-photo{background:var(--theme-soft)!important;color:var(--theme-text)!important}
 body:not([data-theme="scuro"]) #app .tab .muted,
 body:not([data-theme="scuro"]) #app .tab small{color:var(--theme-muted)}
+</style><style id="theme-complete-audit-fix">
+/* Palette applicata a tutte le sezioni, contenitori interni, finestre e controlli */
+body[data-theme="verde"]{--t-main:#238267;--t-deep:#155b43;--t-soft:#dcefe5;--t-pale:#eef7f1;--t-surface:#f8fcf9;--t-border:#b9d9c8;--t-ink:#183d30;--t-muted:#587568;--t-hover:#cce6d8}
+body[data-theme="blu"]{--t-main:#2875c7;--t-deep:#174a83;--t-soft:#dceafb;--t-pale:#edf5ff;--t-surface:#f7faff;--t-border:#b9d2ef;--t-ink:#183b60;--t-muted:#587596;--t-hover:#c9def7}
+body[data-theme="viola"]{--t-main:#8056b5;--t-deep:#523779;--t-soft:#eee4fa;--t-pale:#f6f0fc;--t-surface:#fcf9ff;--t-border:#d6c3eb;--t-ink:#402d59;--t-muted:#77648e;--t-hover:#e3d3f4}
+body[data-theme="arancio"]{--t-main:#d4772d;--t-deep:#874719;--t-soft:#fae8d8;--t-pale:#fff4e9;--t-surface:#fffaf6;--t-border:#efcfb2;--t-ink:#5e391f;--t-muted:#8e6d50;--t-hover:#f5dbc2}
+body[data-theme="rosa"]{--t-main:#c45482;--t-deep:#843653;--t-soft:#f8e3ec;--t-pale:#fff1f6;--t-surface:#fff9fb;--t-border:#edc4d5;--t-ink:#5b2c40;--t-muted:#91677a;--t-hover:#f2d3e0}
+body:not([data-theme="scuro"]){background:var(--t-pale)!important;color:var(--t-ink)!important}
+body:not([data-theme="scuro"]) header{background:var(--t-deep)!important;color:#fff!important}
+body:not([data-theme="scuro"]) #app,
+body:not([data-theme="scuro"]) #app .tab{color:var(--t-ink)!important}
+body:not([data-theme="scuro"]) #app .tab>.card,
+body:not([data-theme="scuro"]) #app .tab .card,
+body:not([data-theme="scuro"]) #app .tab .product-card,
+body:not([data-theme="scuro"]) #app .tab .unit-card,
+body:not([data-theme="scuro"]) #app .tab .user-card,
+body:not([data-theme="scuro"]) #app .tab .usage-card,
+body:not([data-theme="scuro"]) #app .tab .admin-accordion,
+body:not([data-theme="scuro"]) #app .tab .admin-accordion-content,
+body:not([data-theme="scuro"]) #app .tab .backup-restore,
+body:not([data-theme="scuro"]) #app .tab .archived-panel,
+body:not([data-theme="scuro"]) #app .tab .import-panel,
+body:not([data-theme="scuro"]) #app .tab .category-panel,
+body:not([data-theme="scuro"]) #app .tab .move-choice,
+body:not([data-theme="scuro"]) #app .tab .history-filters,
+body:not([data-theme="scuro"]) #app .tab .buy-group,
+body:not([data-theme="scuro"]) #app .tab .buy-row,
+body:not([data-theme="scuro"]) #app .tab .activity-row,
+body:not([data-theme="scuro"]) #app .tab .category-row,
+body:not([data-theme="scuro"]) #app .tab .dashboard-alert-row,
+body:not([data-theme="scuro"]) #app .tab .stock-metric,
+body:not([data-theme="scuro"]) #app .tab .move-option,
+body:not([data-theme="scuro"]) #app .tab .stat,
+body:not([data-theme="scuro"]) #app .tab .dashboard-tip,
+body:not([data-theme="scuro"]) #app .tab .empty-inventory,
+body:not([data-theme="scuro"]) #app .tab .product-photo,
+body:not([data-theme="scuro"]) #app .tab .usage-track,
+body:not([data-theme="scuro"]) #app .tab .user-settings,
+body:not([data-theme="scuro"]) #app .tab .detail-fields,
+body:not([data-theme="scuro"]) #app .tab .detail-movements,
+body:not([data-theme="scuro"]) #app .tab [class*="submenu"],
+body:not([data-theme="scuro"]) #app .tab [class*="sub-menu"],
+body:not([data-theme="scuro"]) #app .tab [class*="panel"]{
+ background:var(--t-soft)!important;color:var(--t-ink)!important;border-color:var(--t-border)!important
+}
+body:not([data-theme="scuro"]) #app .tab>.card,
+body:not([data-theme="scuro"]) #app .tab .card,
+body:not([data-theme="scuro"]) #app .tab .product-card,
+body:not([data-theme="scuro"]) #app .tab .unit-card,
+body:not([data-theme="scuro"]) #app .tab .user-card,
+body:not([data-theme="scuro"]) #app .tab .admin-accordion,
+body:not([data-theme="scuro"]) #app .tab .admin-accordion-content{background:var(--t-surface)!important}
+body:not([data-theme="scuro"]) #app .tab button,
+body:not([data-theme="scuro"]) #app .tab button.alt,
+body:not([data-theme="scuro"]) #app .tab button.red,
+body:not([data-theme="scuro"]) #app .tab .icon-btn,
+body:not([data-theme="scuro"]) #app .tab .icon-btn.danger,
+body:not([data-theme="scuro"]) #app .tab [role="button"]{
+ background:var(--t-main)!important;color:#fff!important;border-color:var(--t-main)!important
+}
+body:not([data-theme="scuro"]) #app>nav{background:var(--t-soft)!important;border-color:var(--t-border)!important}
+body:not([data-theme="scuro"]) #app>nav button,
+body:not([data-theme="scuro"]) #app>nav button:hover{background:var(--t-hover)!important;color:var(--t-deep)!important;border-color:var(--t-border)!important}
+body:not([data-theme="scuro"]) #app>nav button.active{background:var(--t-main)!important;color:#fff!important}
+body:not([data-theme="scuro"]) #app .tab input,
+body:not([data-theme="scuro"]) #app .tab select,
+body:not([data-theme="scuro"]) #app .tab textarea,
+body:not([data-theme="scuro"]) #app .tab option{background:var(--t-surface)!important;color:var(--t-ink)!important;border-color:var(--t-border)!important}
+body:not([data-theme="scuro"]) #app .tab th{background:var(--t-hover)!important;color:var(--t-deep)!important}
+body:not([data-theme="scuro"]) #app .tab td{background:var(--t-surface)!important;color:var(--t-ink)!important}
+body:not([data-theme="scuro"]) #app .tab tr,
+body:not([data-theme="scuro"]) #app .tab hr,
+body:not([data-theme="scuro"]) #app .tab .form-footer{border-color:var(--t-border)!important}
+body:not([data-theme="scuro"]) #app .tab h2,
+body:not([data-theme="scuro"]) #app .tab h3,
+body:not([data-theme="scuro"]) #app .tab summary,
+body:not([data-theme="scuro"]) #app .tab label{color:var(--t-deep)!important}
+body:not([data-theme="scuro"]) #app .tab .muted,
+body:not([data-theme="scuro"]) #app .tab small,
+body:not([data-theme="scuro"]) #app .tab .product-brand,
+body:not([data-theme="scuro"]) #app .tab .product-category,
+body:not([data-theme="scuro"]) #app .tab .usage-meta{color:var(--t-muted)!important}
+body:not([data-theme="scuro"]) #app .tab .stock-line strong,
+body:not([data-theme="scuro"]) #app .tab .usage-value{color:var(--t-deep)!important}
+body:not([data-theme="scuro"]) #login,
+body:not([data-theme="scuro"]) #login.card{background:var(--t-surface)!important;color:var(--t-ink)!important;border-color:var(--t-border)!important}
+body:not([data-theme="scuro"]) #login input{background:var(--t-surface)!important;color:var(--t-ink)!important;border-color:var(--t-border)!important}
+body:not([data-theme="scuro"]) #login button{background:var(--t-main)!important;color:#fff!important}
+body:not([data-theme="scuro"]) #settingsPanel,
+body:not([data-theme="scuro"]) .settings-panel{background:var(--t-surface)!important;color:var(--t-ink)!important;border:1px solid var(--t-border)!important}
+body:not([data-theme="scuro"]) #settingsPanel button,
+body:not([data-theme="scuro"]) #settingsPanel select{background:var(--t-soft)!important;color:var(--t-deep)!important;border-color:var(--t-border)!important}
+body:not([data-theme="scuro"]) .assistant-box,
+body:not([data-theme="scuro"]) .product-modal,
+body:not([data-theme="scuro"]) .product-detail-card{background:var(--t-surface)!important;color:var(--t-ink)!important;border:1px solid var(--t-border)!important}
+body:not([data-theme="scuro"]) .assistant-log{background:var(--t-soft)!important;color:var(--t-ink)!important}
+body:not([data-theme="scuro"]) .assistant-bubble.bot{background:var(--t-surface)!important;color:var(--t-ink)!important;border:1px solid var(--t-border)!important}
+body:not([data-theme="scuro"]) .assistant-bubble.user{background:var(--t-main)!important;color:#fff!important}
+body:not([data-theme="scuro"]) .assistant-box button,
+body:not([data-theme="scuro"]) .product-modal button,
+body:not([data-theme="scuro"]) .product-detail-card button{background:var(--t-main)!important;color:#fff!important;border-color:var(--t-main)!important}
+body:not([data-theme="scuro"]) .assistant-box button.alt,
+body:not([data-theme="scuro"]) .product-modal button.alt,
+body:not([data-theme="scuro"]) .product-detail-card button.alt{background:var(--t-soft)!important;color:var(--t-deep)!important;border-color:var(--t-border)!important}
+body:not([data-theme="scuro"]) .modal-backdrop,
+body:not([data-theme="scuro"]) .assistant-backdrop{background:color-mix(in srgb,var(--t-deep) 72%,transparent)!important}
+body:not([data-theme="scuro"]) .notice{background:var(--t-soft)!important;color:var(--t-deep)!important;border-color:var(--t-border)!important}
+body:not([data-theme="scuro"]) .error{background:#fff0ef!important;color:#9c2929!important}
+body:not([data-theme="scuro"]) .user-status.is-active{background:var(--t-soft)!important;color:var(--t-deep)!important}
+body:not([data-theme="scuro"]) .dashboard-badge{background:var(--t-hover)!important;color:var(--t-deep)!important}
+body[data-theme="scuro"] #app .tab button{background:#397c63!important;color:#fff!important;border-color:#397c63!important}
+body[data-theme="scuro"] #app .tab button.alt{background:#34463d!important;color:#edf5f0!important;border-color:#46594e!important}
 </style></head><body>
 <header><div class="brand-head"><img class="brand-icon" src="./app-icon.svg" alt=""><div><h1>SCORTE CHINELLATO MANAGER</h1><small>Inventario condiviso</small></div></div><div id="userbar" class="hidden userbar"><span id="who"></span><button type="button" class="settings-trigger" id="settingsToggle" aria-label="Impostazioni" title="Impostazioni">⚙</button><button type="button" class="settings-trigger" id="assistantToggle" aria-label="Assistente scorte" title="Assistente scorte">✨</button><button class="alt" id="logout">Esci</button><div id="settingsPanel" class="settings-panel hidden"><label for="themeSelect">Colore applicazione</label><select id="themeSelect" aria-label="Scegli colore applicazione"><option value="verde">Verde</option><option value="blu">Blu</option><option value="viola">Viola</option><option value="arancio">Arancio</option><option value="rosa">Rosa</option><option value="scuro">Scuro</option></select></div></div></header>
 <div id="assistantModal" class="assistant-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="assistantTitle"><div class="assistant-box"><div class="assistant-head"><div><div class="eyebrow">ASSISTENTE MAGAZZINO</div><h2 id="assistantTitle">✨ Scorte Chinellato</h2></div><button type="button" class="alt" id="assistantClose">✕</button></div><div id="assistantLog" class="assistant-log" aria-live="polite"><div class="assistant-bubble bot">Ciao! Posso aiutarti a consultare le scorte, i prodotti e i movimenti. Puoi scrivere oppure usare il microfono. Prova: «Quanto sugo abbiamo?»</div></div><form id="assistantForm"><div class="assistant-controls"><input id="assistantInput" autocomplete="off" placeholder="Scrivi una domanda sulle scorte…"><button type="submit">Invia</button><button type="button" class="alt" id="assistantMic">🎤</button><button type="button" class="alt" id="assistantSpeak">🔊</button></div></form><p class="assistant-hint" id="assistantHint">Risposte basate sui dati del magazzino caricati dall'app. Nessun servizio AI a pagamento.</p></div></div><main>
