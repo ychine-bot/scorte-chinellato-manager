@@ -810,6 +810,68 @@ body:not([data-theme="scuro"]) .assistant-backdrop{background:color-mix(in srgb,
 body:not([data-theme="scuro"]) .stock-line strong{color:var(--theme-main)!important}
 body[data-theme="scuro"] header{background:#101f19!important}
 body[data-theme="scuro"] .settings-panel{background:#1b2722!important;color:#e7efeb!important;border-color:#46594e!important}
+</style><style id="theme-all-submenus-and-controls">
+/* Colore uniforme anche dentro ogni sezione aperta e nei sottomenu */
+body:not([data-theme="scuro"]) #app .tab .card,
+body:not([data-theme="scuro"]) #app .tab section,
+body:not([data-theme="scuro"]) #app .tab fieldset,
+body:not([data-theme="scuro"]) #app .tab details,
+body:not([data-theme="scuro"]) #app .tab .unit-card,
+body:not([data-theme="scuro"]) #app .tab .move-option,
+body:not([data-theme="scuro"]) #app .tab .stock-metric,
+body:not([data-theme="scuro"]) #app .tab .dashboard-alert-row,
+body:not([data-theme="scuro"]) #app .tab .category-row,
+body:not([data-theme="scuro"]) #app .tab .buy-row,
+body:not([data-theme="scuro"]) #app .tab .activity-row,
+body:not([data-theme="scuro"]) #app .tab .admin-accordion,
+body:not([data-theme="scuro"]) #app .tab .archived-panel,
+body:not([data-theme="scuro"]) #app .tab .unit-card,
+body:not([data-theme="scuro"]) #app .tab [class*="submenu"],
+body:not([data-theme="scuro"]) #app .tab [class*="sub-menu"],
+body:not([data-theme="scuro"]) #app .tab [class*="panel"]{
+ background:var(--theme-soft)!important;color:var(--theme-text)!important;border-color:var(--theme-border)!important
+}
+body:not([data-theme="scuro"]) #app .tab .card,
+body:not([data-theme="scuro"]) #app .tab .unit-card,
+body:not([data-theme="scuro"]) #app .tab .admin-accordion{background:var(--theme-surface)!important}
+body:not([data-theme="scuro"]) #app .tab button,
+body:not([data-theme="scuro"]) #app .tab button.alt,
+body:not([data-theme="scuro"]) #app .tab button.red,
+body:not([data-theme="scuro"]) #app .tab .icon-btn,
+body:not([data-theme="scuro"]) #app .tab .icon-btn.danger,
+body:not([data-theme="scuro"]) #app .tab [role="button"]{
+ background:var(--theme-main)!important;color:#fff!important;border-color:var(--theme-main)!important
+}
+body:not([data-theme="scuro"]) #app .tab nav button,
+body:not([data-theme="scuro"]) #app .tab .tab-menu button,
+body:not([data-theme="scuro"]) #app .tab .subnav button,
+body:not([data-theme="scuro"]) #app .tab .submenu button{
+ background:var(--theme-soft)!important;color:var(--theme-deep)!important;border-color:var(--theme-border)!important
+}
+body:not([data-theme="scuro"]) #app .tab nav button.active,
+body:not([data-theme="scuro"]) #app .tab .tab-menu button.active,
+body:not([data-theme="scuro"]) #app .tab .subnav button.active,
+body:not([data-theme="scuro"]) #app .tab .submenu button.active{
+ background:var(--theme-main)!important;color:#fff!important
+}
+body:not([data-theme="scuro"]) #app .tab input,
+body:not([data-theme="scuro"]) #app .tab select,
+body:not([data-theme="scuro"]) #app .tab textarea{
+ background:var(--theme-surface)!important;color:var(--theme-text)!important;border-color:var(--theme-border)!important
+}
+body:not([data-theme="scuro"]) #app .tab th{background:var(--theme-soft)!important;color:var(--theme-deep)!important}
+body:not([data-theme="scuro"]) #app .tab td{background:var(--theme-surface)!important;color:var(--theme-text)!important}
+body:not([data-theme="scuro"]) #app .tab tr,
+body:not([data-theme="scuro"]) #app .tab hr{border-color:var(--theme-border)!important}
+body:not([data-theme="scuro"]) #app .tab summary,
+body:not([data-theme="scuro"]) #app .tab h2,
+body:not([data-theme="scuro"]) #app .tab h3{color:var(--theme-deep)!important}
+body:not([data-theme="scuro"]) #app .tab .notice,
+body:not([data-theme="scuro"]) #app .tab .dashboard-tip,
+body:not([data-theme="scuro"]) #app .tab .empty-inventory,
+body:not([data-theme="scuro"]) #app .tab .product-photo{background:var(--theme-soft)!important;color:var(--theme-text)!important}
+body:not([data-theme="scuro"]) #app .tab .muted,
+body:not([data-theme="scuro"]) #app .tab small{color:var(--theme-muted)}
 </style></head><body>
 <header><div class="brand-head"><img class="brand-icon" src="./app-icon.svg" alt=""><div><h1>SCORTE CHINELLATO MANAGER</h1><small>Inventario condiviso</small></div></div><div id="userbar" class="hidden userbar"><span id="who"></span><button type="button" class="settings-trigger" id="settingsToggle" aria-label="Impostazioni" title="Impostazioni">⚙</button><button type="button" class="settings-trigger" id="assistantToggle" aria-label="Assistente scorte" title="Assistente scorte">✨</button><button class="alt" id="logout">Esci</button><div id="settingsPanel" class="settings-panel hidden"><label for="themeSelect">Colore applicazione</label><select id="themeSelect" aria-label="Scegli colore applicazione"><option value="verde">Verde</option><option value="blu">Blu</option><option value="viola">Viola</option><option value="arancio">Arancio</option><option value="rosa">Rosa</option><option value="scuro">Scuro</option></select></div></div></header>
 <div id="assistantModal" class="assistant-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="assistantTitle"><div class="assistant-box"><div class="assistant-head"><div><div class="eyebrow">ASSISTENTE MAGAZZINO</div><h2 id="assistantTitle">✨ Scorte Chinellato</h2></div><button type="button" class="alt" id="assistantClose">✕</button></div><div id="assistantLog" class="assistant-log" aria-live="polite"><div class="assistant-bubble bot">Ciao! Posso aiutarti a consultare le scorte, i prodotti e i movimenti. Puoi scrivere oppure usare il microfono. Prova: «Quanto sugo abbiamo?»</div></div><form id="assistantForm"><div class="assistant-controls"><input id="assistantInput" autocomplete="off" placeholder="Scrivi una domanda sulle scorte…"><button type="submit">Invia</button><button type="button" class="alt" id="assistantMic">🎤</button><button type="button" class="alt" id="assistantSpeak">🔊</button></div></form><p class="assistant-hint" id="assistantHint">Risposte basate sui dati del magazzino caricati dall'app. Nessun servizio AI a pagamento.</p></div></div><main>
