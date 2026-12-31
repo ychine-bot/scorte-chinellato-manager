@@ -984,7 +984,102 @@ body:not([data-theme="scuro"]) .user-status.is-active{background:var(--t-soft)!i
 body:not([data-theme="scuro"]) .dashboard-badge{background:var(--t-hover)!important;color:var(--t-deep)!important}
 body[data-theme="scuro"] #app .tab button{background:#397c63!important;color:#fff!important;border-color:#397c63!important}
 body[data-theme="scuro"] #app .tab button.alt{background:#34463d!important;color:#edf5f0!important;border-color:#46594e!important}
-</style><style id="dashboard-recent-movements">.dashboard-recent .dashboard-card-heading{display:flex;justify-content:space-between;align-items:center;gap:10px}.dashboard-recent .dashboard-card-heading h2{margin:0}.recent-moves{display:grid;gap:0}.recent-move-row{display:flex;align-items:center;gap:12px;padding:12px 2px;border-bottom:1px solid var(--t-border,#e2eae5);min-width:0}.recent-move-row:last-child{border-bottom:0}.recent-move-icon{width:34px;height:34px;flex:0 0 34px;border-radius:50%;display:grid;place-items:center;font-size:19px;font-weight:800}.recent-move-icon.is-in{background:#e5f4e9;color:#247348}.recent-move-icon.is-out{background:#fff0e8;color:#ad572d}.recent-move-main{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}.recent-move-main strong{overflow-wrap:anywhere}.recent-move-main span{font-size:12px;color:var(--t-muted,#66766e);overflow-wrap:anywhere}.recent-move-qty{font-weight:800;white-space:nowrap;font-size:14px}.recent-move-qty.is-in{color:#247348}.recent-move-qty.is-out{color:#ad572d}@media(max-width:520px){.recent-move-row{gap:8px}.recent-move-main span{font-size:11px}.recent-move-qty{font-size:12px}}</style></head><body>
+</style><style id="dashboard-recent-movements">.dashboard-recent .dashboard-card-heading{display:flex;justify-content:space-between;align-items:center;gap:10px}.dashboard-recent .dashboard-card-heading h2{margin:0}.recent-moves{display:grid;gap:0}.recent-move-row{display:flex;align-items:center;gap:12px;padding:12px 2px;border-bottom:1px solid var(--t-border,#e2eae5);min-width:0}.recent-move-row:last-child{border-bottom:0}.recent-move-icon{width:34px;height:34px;flex:0 0 34px;border-radius:50%;display:grid;place-items:center;font-size:19px;font-weight:800}.recent-move-icon.is-in{background:#e5f4e9;color:#247348}.recent-move-icon.is-out{background:#fff0e8;color:#ad572d}.recent-move-main{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}.recent-move-main strong{overflow-wrap:anywhere}.recent-move-main span{font-size:12px;color:var(--t-muted,#66766e);overflow-wrap:anywhere}.recent-move-qty{font-weight:800;white-space:nowrap;font-size:14px}.recent-move-qty.is-in{color:#247348}.recent-move-qty.is-out{color:#ad572d}@media(max-width:520px){.recent-move-row{gap:8px}.recent-move-main span{font-size:11px}.recent-move-qty{font-size:12px}}</style>
+<style id="theme-dashboard-and-dark-surfaces">
+/* Riepilogo: i riquadri seguono sempre il colore selezionato */
+body[data-theme="verde"]{--dash-main:#238267;--dash-deep:#155b43;--dash-soft:#dcefe5;--dash-pale:#eef7f1;--dash-card:#f8fcf9;--dash-line:#b9d9c8;--dash-text:#183d30;--dash-muted:#587568}
+body[data-theme="blu"]{--dash-main:#2875c7;--dash-deep:#174a83;--dash-soft:#dceafb;--dash-pale:#edf5ff;--dash-card:#f7faff;--dash-line:#b9d2ef;--dash-text:#183b60;--dash-muted:#587596}
+body[data-theme="viola"]{--dash-main:#8056b5;--dash-deep:#523779;--dash-soft:#eee4fa;--dash-pale:#f6f0fc;--dash-card:#fcf9ff;--dash-line:#d6c3eb;--dash-text:#402d59;--dash-muted:#77648e}
+body[data-theme="arancio"]{--dash-main:#d4772d;--dash-deep:#874719;--dash-soft:#fae8d8;--dash-pale:#fff4e9;--dash-card:#fffaf6;--dash-line:#efcfb2;--dash-text:#5e391f;--dash-muted:#8e6d50}
+body[data-theme="rosa"]{--dash-main:#c45482;--dash-deep:#843653;--dash-soft:#f8e3ec;--dash-pale:#fff1f6;--dash-card:#fff9fb;--dash-line:#edc4d5;--dash-text:#5b2c40;--dash-muted:#91677a}
+body:not([data-theme="scuro"]) #home .dashboard-stats{background:linear-gradient(125deg,var(--dash-deep),var(--dash-main))!important}
+body:not([data-theme="scuro"]) #home .dashboard-stats .stat{background:var(--dash-card)!important;color:var(--dash-text)!important;border:1px solid var(--dash-line)!important;backdrop-filter:none!important}
+body:not([data-theme="scuro"]) #home .dashboard-stats .stat strong{color:var(--dash-deep)!important}
+body:not([data-theme="scuro"]) #home .dashboard-stats .stat:before{background:var(--dash-main)!important}
+body:not([data-theme="scuro"]) #home .dashboard-stats .stat:after{background:var(--dash-main)!important}
+body:not([data-theme="scuro"]) #home .dashboard-alerts,
+body:not([data-theme="scuro"]) #home>.card{background:var(--dash-card)!important;color:var(--dash-text)!important;border-color:var(--dash-line)!important}
+body:not([data-theme="scuro"]) #home .dashboard-tip{background:var(--dash-soft)!important;color:var(--dash-text)!important}
+body:not([data-theme="scuro"]) #home .dashboard-alert-detail{color:var(--dash-muted)!important}
+
+/* Tema scuro: superfici, pannelli, tabelle e testi */
+body[data-theme="scuro"]{background:#111916!important;color:#e7efeb!important;color-scheme:dark}
+body[data-theme="scuro"] main,
+body[data-theme="scuro"] #app,
+body[data-theme="scuro"] #app .tab{background:transparent!important;color:#e7efeb!important}
+body[data-theme="scuro"] #app .tab .card,
+body[data-theme="scuro"] #app .tab>.card,
+body[data-theme="scuro"] #app .tab .product-card,
+body[data-theme="scuro"] #app .tab .unit-card,
+body[data-theme="scuro"] #app .tab .user-card,
+body[data-theme="scuro"] #app .tab .usage-card,
+body[data-theme="scuro"] #app .tab .admin-accordion,
+body[data-theme="scuro"] #app .tab .admin-accordion-content,
+body[data-theme="scuro"] #app .tab [class*="panel"],
+body[data-theme="scuro"] #app .tab [class*="submenu"],
+body[data-theme="scuro"] #app .tab [class*="sub-menu"],
+body[data-theme="scuro"] #app .tab .dashboard-alerts,
+body[data-theme="scuro"] #app .tab .dashboard-recent{background:#1b2722!important;color:#e7efeb!important;border-color:#34463d!important}
+body[data-theme="scuro"] #home .dashboard-stats{background:linear-gradient(125deg,#14251e,#203b2e)!important;border:1px solid #34463d!important}
+body[data-theme="scuro"] #home .dashboard-stats .stat,
+body[data-theme="scuro"] #app .tab .stat,
+body[data-theme="scuro"] #app .tab .dashboard-tip,
+body[data-theme="scuro"] #app .tab .empty-inventory,
+body[data-theme="scuro"] #app .tab .move-option,
+body[data-theme="scuro"] #app .tab .stock-metric,
+body[data-theme="scuro"] #app .tab .product-photo,
+body[data-theme="scuro"] #app .tab .buy-row,
+body[data-theme="scuro"] #app .tab .activity-row,
+body[data-theme="scuro"] #app .tab .category-row,
+body[data-theme="scuro"] #app .tab .dashboard-alert-row,
+body[data-theme="scuro"] #app .tab .detail-fields,
+body[data-theme="scuro"] #app .tab .detail-movements{background:#24332c!important;color:#e7efeb!important;border-color:#3a4b42!important}
+body[data-theme="scuro"] #home .dashboard-stats .stat strong{color:#fff!important}
+body[data-theme="scuro"] #app .tab h1,
+body[data-theme="scuro"] #app .tab h2,
+body[data-theme="scuro"] #app .tab h3,
+body[data-theme="scuro"] #app .tab label,
+body[data-theme="scuro"] #app .tab summary,
+body[data-theme="scuro"] #app .tab p,
+body[data-theme="scuro"] #app .tab span,
+body[data-theme="scuro"] #app .tab strong,
+body[data-theme="scuro"] #app .tab td{color:inherit}
+body[data-theme="scuro"] #app .tab .muted,
+body[data-theme="scuro"] #app .tab small,
+body[data-theme="scuro"] #app .tab .dashboard-alert-detail,
+body[data-theme="scuro"] #app .tab .product-brand,
+body[data-theme="scuro"] #app .tab .product-category,
+body[data-theme="scuro"] #app .tab .usage-meta{color:#b0beb5!important}
+body[data-theme="scuro"] #app .tab input,
+body[data-theme="scuro"] #app .tab select,
+body[data-theme="scuro"] #app .tab textarea,
+body[data-theme="scuro"] #settingsPanel select{background:#17221d!important;color:#edf5f0!important;border-color:#46594e!important}
+body[data-theme="scuro"] #app .tab th{background:#293a32!important;color:#e7efeb!important}
+body[data-theme="scuro"] #app .tab td{background:#1b2722!important;color:#e7efeb!important}
+body[data-theme="scuro"] #app .tab tr,
+body[data-theme="scuro"] #app .tab hr{border-color:#34463d!important}
+body[data-theme="scuro"] #app>nav{background:#1b2722!important;border-color:#34463d!important}
+body[data-theme="scuro"] #app>nav button{background:#293a32!important;color:#e7efeb!important;border-color:#46594e!important}
+body[data-theme="scuro"] #app>nav button.active,
+body[data-theme="scuro"] #app .tab button:not(.alt):not(.red){background:#397c63!important;color:#fff!important;border-color:#397c63!important}
+body[data-theme="scuro"] #app .tab button.alt,
+body[data-theme="scuro"] #settingsPanel button{background:#34463d!important;color:#edf5f0!important;border-color:#46594e!important}
+body[data-theme="scuro"] #settingsPanel,
+body[data-theme="scuro"] .settings-panel,
+body[data-theme="scuro"] .assistant-box,
+body[data-theme="scuro"] .product-modal,
+body[data-theme="scuro"] .product-detail-card{background:#1b2722!important;color:#e7efeb!important;border-color:#46594e!important}
+body[data-theme="scuro"] .assistant-log{background:#24332c!important;color:#e7efeb!important}
+body[data-theme="scuro"] .assistant-bubble.bot{background:#24332c!important;color:#e7efeb!important;border-color:#46594e!important}
+body[data-theme="scuro"] .assistant-bubble.user{background:#397c63!important;color:#fff!important}
+body[data-theme="scuro"] #login{background:#1b2722!important;color:#e7efeb!important;border-color:#46594e!important}
+body[data-theme="scuro"] #login input{background:#17221d!important;color:#edf5f0!important;border-color:#46594e!important}
+body[data-theme="scuro"] .notice{background:#263c31!important;color:#d9f2e3!important;border-color:#46594e!important}
+body[data-theme="scuro"] .dashboard-badge{background:#34463d!important;color:#e7efeb!important}
+body[data-theme="scuro"] .recent-move-icon.is-in{background:#244534!important;color:#bce8cb!important}
+body[data-theme="scuro"] .recent-move-icon.is-out{background:#493329!important;color:#ffd0b5!important}
+</style>
+</head><body>
 <header><div class="brand-head"><img class="brand-icon" src="./app-icon.svg" alt=""><div><h1>SCORTE CHINELLATO MANAGER</h1><small>Inventario condiviso</small></div></div><div id="userbar" class="hidden userbar"><span id="who"></span><button type="button" class="settings-trigger" id="settingsToggle" aria-label="Impostazioni" title="Impostazioni">⚙</button><button type="button" class="settings-trigger" id="assistantToggle" aria-label="Assistente scorte" title="Assistente scorte">✨</button><button class="alt" id="logout">Esci</button><div id="settingsPanel" class="settings-panel hidden"><label for="themeSelect">Colore applicazione</label><select id="themeSelect" aria-label="Scegli colore applicazione"><option value="verde">Verde</option><option value="blu">Blu</option><option value="viola">Viola</option><option value="arancio">Arancio</option><option value="rosa">Rosa</option><option value="scuro">Scuro</option></select></div></div></header>
 <div id="assistantModal" class="assistant-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="assistantTitle"><div class="assistant-box"><div class="assistant-head"><div><div class="eyebrow">ASSISTENTE MAGAZZINO</div><h2 id="assistantTitle">✨ Scorte Chinellato</h2></div><button type="button" class="alt" id="assistantClose">✕</button></div><div id="assistantLog" class="assistant-log" aria-live="polite"><div class="assistant-bubble bot">Ciao! Posso aiutarti a consultare le scorte, i prodotti e i movimenti. Puoi scrivere oppure usare il microfono. Prova: «Quanto sugo abbiamo?»</div></div><form id="assistantForm"><div class="assistant-controls"><input id="assistantInput" autocomplete="off" placeholder="Scrivi una domanda sulle scorte…"><button type="submit">Invia</button><button type="button" class="alt" id="assistantMic">🎤</button><button type="button" class="alt" id="assistantSpeak">🔊</button></div></form><p class="assistant-hint" id="assistantHint">Risposte basate sui dati del magazzino caricati dall'app. Nessun servizio AI a pagamento.</p></div></div><main>
 <section id="login" class="card" style="max-width:450px;margin:40px auto"><h2>Accesso gestori</h2><p class="muted">Solo utenti invitati dall'amministratore. Non è disponibile la registrazione pubblica.</p><div id="loginmsg" class="notice hidden"></div>
