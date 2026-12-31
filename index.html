@@ -1141,7 +1141,53 @@ body[data-theme="scuro"] #prodrows .product-title{color:#f4faf6!important}
 <style id="automatic-stock-alerts">.stock-alert-center{border-left:4px solid #d79a35!important}.stock-alert-summary p{margin:8px 0 0}.stock-alert-counts{display:flex;flex-wrap:wrap;gap:10px}.stock-alert-counts strong{display:inline-flex;padding:8px 12px;border-radius:9px;font-size:13px}.stock-alert-warning{background:#fff1d6;color:#80520a}.stock-alert-empty{background:#ffe5e3;color:#a3211b}body[data-theme="scuro"] .stock-alert-warning{background:#57431f;color:#ffdb91}body[data-theme="scuro"] .stock-alert-empty{background:#572b2b;color:#ffaaa5}@media(max-width:500px){.stock-alert-center .dashboard-card-heading{align-items:flex-start;flex-direction:column}.stock-alert-center .dashboard-card-heading button{width:100%}}</style>
 
 <style id="history-advanced-controls">.history-export-actions{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 14px}.history-export-actions button{margin:0}.history-filters{grid-template-columns:repeat(4,minmax(130px,1fr))}@media(max-width:700px){.history-filters{grid-template-columns:repeat(2,minmax(0,1fr))}.history-export-actions button{flex:1 1 145px}}#history .tablewrap table{min-width:780px}#history td:last-child{white-space:nowrap}body[data-theme="scuro"] #history th{color:#d5e0dc!important}</style>
-<style id="move-scan-layout">.move-scan-tools{display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin:0 0 14px}.move-scan-tools button{margin:0}.move-scan-tools p{margin:0;line-height:1.4}</style></head><body>
+<style id="move-scan-layout">.move-scan-tools{display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin:0 0 14px}.move-scan-tools button{margin:0}.move-scan-tools p{margin:0;line-height:1.4}</style><style id="ui-polish-point-six">
+/* Punto 6 — rifinitura visiva, accessibilità e layout tablet */
+body[data-theme="verde"]{--ui-accent:#238267;--ui-accent-soft:#e5f2eb}
+body[data-theme="blu"]{--ui-accent:#2875c7;--ui-accent-soft:#e7f0fc}
+body[data-theme="viola"]{--ui-accent:#8056b5;--ui-accent-soft:#f0e9f8}
+body[data-theme="arancio"]{--ui-accent:#d4772d;--ui-accent-soft:#fbede1}
+body[data-theme="rosa"]{--ui-accent:#c45482;--ui-accent-soft:#f8e8ef}
+body[data-theme="scuro"]{--ui-accent:#70c6a0;--ui-accent-soft:#263a31}
+body:not([data-theme]){--ui-accent:#238267;--ui-accent-soft:#e5f2eb}
+#app>nav{display:flex;align-items:stretch;flex-wrap:wrap;gap:8px}
+#app>nav button{display:inline-flex;align-items:center;justify-content:flex-start;gap:9px;min-height:43px;font-weight:650;letter-spacing:.01em}
+#app>nav button::before{display:inline-grid;place-items:center;flex:0 0 21px;width:21px;height:21px;border-radius:7px;background:var(--ui-accent-soft);color:var(--ui-accent);font-size:13px;line-height:1}
+#app>nav button.active::before{background:#ffffff25;color:#fff}
+#app>nav button[data-tab="home"]::before{content:"⌂"}
+#app>nav button[data-tab="inventory"]::before{content:"▦"}
+#app>nav button[data-tab="move"]::before{content:"⇄"}
+#app>nav button[data-tab="categories"]::before{content:"▤"}
+#app>nav button[data-tab="history"]::before{content:"◷"}
+#app>nav button[data-tab="buy"]::before{content:"✓"}
+#app>nav button[data-tab="help"]::before{content:"?"}
+#app>nav button[data-tab="admin"]::before{content:"⚙"}
+#app button:focus-visible,#app a:focus-visible,#app input:focus-visible,#app select:focus-visible,#app textarea:focus-visible,header button:focus-visible{outline:3px solid var(--ui-accent,#238267)!important;outline-offset:2px}
+#app .card{transition:border-color .18s ease,box-shadow .18s ease}
+#app .card h2{line-height:1.3}
+#app input,#app select,#app textarea{min-height:42px}
+#app button{font-weight:600}
+#app .tablewrap thead th{position:sticky;top:0;z-index:1}
+body[data-theme="scuro"] #app>nav{background:#1b2722ed!important;border-color:#34463d!important}
+body[data-theme="scuro"] #app>nav button{color:#e7efeb!important}
+body[data-theme="scuro"] #app>nav button::before{background:#263a31;color:#9be0bd}
+@media (min-width:641px) and (max-width:980px){
+  main{padding-left:16px!important;padding-right:16px!important}
+  #app>nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+  #app>nav button{width:100%;min-width:0;padding:10px 11px}
+  #app .dashboard-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:640px){
+  #app>nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+  #app>nav button{width:100%;min-width:0;padding:9px 10px!important;gap:7px;font-size:12.5px!important}
+  #app>nav button::before{flex-basis:19px;width:19px;height:19px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto!important}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+</style>
+</head><body>
 <header><div class="brand-head"><img class="brand-icon" src="./app-icon.svg" alt=""><div><h1>SCORTE CHINELLATO MANAGER</h1><small>Inventario condiviso</small></div></div><div id="userbar" class="hidden userbar"><span id="who"></span><button type="button" class="settings-trigger" id="settingsToggle" aria-label="Impostazioni" title="Impostazioni">⚙</button><button type="button" class="settings-trigger" id="assistantToggle" aria-label="Assistente scorte" title="Assistente scorte">✨</button><button class="alt" id="logout">Esci</button><div id="settingsPanel" class="settings-panel hidden"><label for="themeSelect">Colore applicazione</label><select id="themeSelect" aria-label="Scegli colore applicazione"><option value="verde">Verde</option><option value="blu">Blu</option><option value="viola">Viola</option><option value="arancio">Arancio</option><option value="rosa">Rosa</option><option value="scuro">Scuro</option></select></div></div></header>
 <div id="assistantModal" class="assistant-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="assistantTitle"><div class="assistant-box"><div class="assistant-head"><div><div class="eyebrow">ASSISTENTE MAGAZZINO</div><h2 id="assistantTitle">✨ Scorte Chinellato</h2></div><button type="button" class="alt" id="assistantClose">✕</button></div><div id="assistantLog" class="assistant-log" aria-live="polite"><div class="assistant-bubble bot">Ciao! Posso aiutarti a consultare le scorte, i prodotti e i movimenti. Puoi scrivere oppure usare il microfono. Prova: «Quanto sugo abbiamo?»</div></div><form id="assistantForm"><div class="assistant-controls"><input id="assistantInput" autocomplete="off" placeholder="Scrivi una domanda sulle scorte…"><button type="submit">Invia</button><button type="button" class="alt" id="assistantMic">🎤</button><button type="button" class="alt" id="assistantSpeak">🔊</button></div></form><p class="assistant-hint" id="assistantHint">Risposte basate sui dati del magazzino caricati dall'app. Nessun servizio AI a pagamento.</p></div></div><main>
 <section id="login" class="card" style="max-width:450px;margin:40px auto"><h2>Accesso gestori</h2><p class="muted">Solo utenti invitati dall'amministratore. Non è disponibile la registrazione pubblica.</p><div id="loginmsg" class="notice hidden"></div>
