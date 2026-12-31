@@ -1079,6 +1079,41 @@ body[data-theme="scuro"] .dashboard-badge{background:#34463d!important;color:#e7
 body[data-theme="scuro"] .recent-move-icon.is-in{background:#244534!important;color:#bce8cb!important}
 body[data-theme="scuro"] .recent-move-icon.is-out{background:#493329!important;color:#ffd0b5!important}
 </style>
+
+<style id="inventory-dark-readability-and-spacing">
+/* Schede prodotto leggibili in tema scuro */
+body[data-theme="scuro"] #prodrows .product-card,
+body[data-theme="scuro"] #archivedRows .product-card{background:#1b2722!important;color:#e7efeb!important;border-color:#46594e!important}
+body[data-theme="scuro"] #prodrows .product-title,
+body[data-theme="scuro"] #archivedRows .product-title{color:#f0f7f3!important}
+body[data-theme="scuro"] #prodrows .product-brand,
+body[data-theme="scuro"] #prodrows .product-category,
+body[data-theme="scuro"] #archivedRows .product-brand,
+body[data-theme="scuro"] #archivedRows .product-category{color:#b7c8bd!important}
+body[data-theme="scuro"] #prodrows .stock-metric,
+body[data-theme="scuro"] #archivedRows .stock-metric{background:#24332c!important;color:#e7efeb!important;border-color:#46594e!important}
+body[data-theme="scuro"] #prodrows .stock-metric>span,
+body[data-theme="scuro"] #prodrows .stock-metric>strong,
+body[data-theme="scuro"] #prodrows .stock-metric>strong small,
+body[data-theme="scuro"] #archivedRows .stock-metric>span,
+body[data-theme="scuro"] #archivedRows .stock-metric>strong{color:#e7efeb!important}
+body[data-theme="scuro"] #prodrows .stock-metric.minimum{background:#202c26!important}
+body[data-theme="scuro"] #prodrows .product-actions,
+body[data-theme="scuro"] #archivedRows .product-actions{border-color:#3a4b42!important}
+
+/* Icone e testo dei comandi sempre centrati */
+#prodrows .product-actions button,
+#archivedRows .product-actions button{display:inline-flex!important;align-items:center!important;justify-content:center!important;text-align:center!important;line-height:1!important}
+#prodrows .product-actions .edit-product,
+#prodrows .product-actions .delete-product,
+#archivedRows .product-actions .delete-product{padding:0!important}
+#prodrows .product-actions .archive-product,
+#archivedRows .product-actions .restore-product{padding:0 13px!important}
+
+/* Separazione tra esportazione e importazione */
+#inventory>div.card>button[onclick="exportInventoryCsv()"]{display:flex;margin:0 0 14px!important}
+#inventory details.import-panel{margin-top:0!important}
+</style>
 </head><body>
 <header><div class="brand-head"><img class="brand-icon" src="./app-icon.svg" alt=""><div><h1>SCORTE CHINELLATO MANAGER</h1><small>Inventario condiviso</small></div></div><div id="userbar" class="hidden userbar"><span id="who"></span><button type="button" class="settings-trigger" id="settingsToggle" aria-label="Impostazioni" title="Impostazioni">⚙</button><button type="button" class="settings-trigger" id="assistantToggle" aria-label="Assistente scorte" title="Assistente scorte">✨</button><button class="alt" id="logout">Esci</button><div id="settingsPanel" class="settings-panel hidden"><label for="themeSelect">Colore applicazione</label><select id="themeSelect" aria-label="Scegli colore applicazione"><option value="verde">Verde</option><option value="blu">Blu</option><option value="viola">Viola</option><option value="arancio">Arancio</option><option value="rosa">Rosa</option><option value="scuro">Scuro</option></select></div></div></header>
 <div id="assistantModal" class="assistant-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="assistantTitle"><div class="assistant-box"><div class="assistant-head"><div><div class="eyebrow">ASSISTENTE MAGAZZINO</div><h2 id="assistantTitle">✨ Scorte Chinellato</h2></div><button type="button" class="alt" id="assistantClose">✕</button></div><div id="assistantLog" class="assistant-log" aria-live="polite"><div class="assistant-bubble bot">Ciao! Posso aiutarti a consultare le scorte, i prodotti e i movimenti. Puoi scrivere oppure usare il microfono. Prova: «Quanto sugo abbiamo?»</div></div><form id="assistantForm"><div class="assistant-controls"><input id="assistantInput" autocomplete="off" placeholder="Scrivi una domanda sulle scorte…"><button type="submit">Invia</button><button type="button" class="alt" id="assistantMic">🎤</button><button type="button" class="alt" id="assistantSpeak">🔊</button></div></form><p class="assistant-hint" id="assistantHint">Risposte basate sui dati del magazzino caricati dall'app. Nessun servizio AI a pagamento.</p></div></div><main>
