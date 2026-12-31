@@ -524,6 +524,101 @@ button:active{transform:translateY(0) scale(.98)}
 }
 </style>
 
+
+<style id="complete-mobile-responsive">
+/* Adattamento generale di tutte le schermate, finestre e controlli */
+@media (max-width: 640px) {
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { width: 100%; max-width: 100%; overflow-x: hidden; }
+  main { width: 100%; max-width: 100%; padding-left: 10px !important; padding-right: 10px !important; }
+  #app, #login, .tab, .card, form, fieldset { min-width: 0; max-width: 100%; }
+  .tab > .card, #app > .card { width: 100%; }
+  h1 { overflow-wrap: anywhere; }
+  h2 { font-size: 18px; line-height: 1.25; }
+  p { overflow-wrap: anywhere; }
+
+  /* Griglie e righe dei moduli */
+  .grid, .usage-grid, .stats, .dashboard-stats, .user-list {
+    grid-template-columns: minmax(0, 1fr) !important;
+    min-width: 0;
+  }
+  .row { display: flex; flex-direction: column; align-items: stretch; gap: 9px; }
+  .row > div { width: 100%; min-width: 0 !important; flex: 1 1 auto; }
+  .row button { width: 100%; margin: 0; }
+  label { overflow-wrap: anywhere; }
+  input:not([type="checkbox"]):not([type="radio"]), select, textarea {
+    width: 100%; min-width: 0; max-width: 100%; font-size: 16px;
+  }
+  input[type="file"] { padding: 8px; font-size: 14px; }
+  button { max-width: 100%; min-height: 40px; white-space: normal; overflow-wrap: anywhere; }
+  .form-footer { display: grid; grid-template-columns: minmax(0, 1fr); }
+  .form-footer button { width: 100%; margin: 0; }
+
+  /* Finestre modali: utilizzano lo spazio disponibile senza uscire dallo schermo */
+  .modal-backdrop, .assistant-backdrop {
+    position: fixed; inset: 0; width: 100%; height: 100%; height: 100dvh;
+    padding: max(8px, env(safe-area-inset-top)) 8px max(8px, env(safe-area-inset-bottom));
+    align-items: center; justify-content: center; overflow-y: auto;
+  }
+  .product-modal, .product-detail-card, .assistant-box {
+    width: 100% !important; max-width: 100% !important;
+    max-height: calc(100dvh - 16px) !important;
+    margin: auto; padding: 14px !important; border-radius: 15px !important;
+    overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain;
+  }
+  .product-modal .grid { grid-template-columns: minmax(0, 1fr) !important; }
+  .modal-heading, .assistant-head { gap: 8px; }
+  .modal-heading h2 { font-size: 20px; }
+  .detail-hero { grid-template-columns: 76px minmax(0, 1fr) !important; gap: 10px; }
+  .detail-hero img, .detail-no-image { width: 76px; height: 76px; }
+  .detail-fields > div { min-width: 0; overflow-wrap: anywhere; }
+  .assistant-box { height: calc(100dvh - 16px) !important; }
+  .assistant-controls { display: grid; grid-template-columns: minmax(0, 1fr) repeat(3, auto); gap: 6px; }
+  .assistant-controls input { grid-column: 1 / -1; width: 100%; }
+  .assistant-controls button { min-width: 40px; margin: 0; padding: 8px; }
+  .settings-panel { max-width: calc(100vw - 24px); }
+
+  /* Elenchi, tabelle e schede */
+  .tablewrap { width: 100%; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .tablewrap table { min-width: 520px; }
+  .history-filters { grid-template-columns: minmax(0, 1fr) !important; }
+  .history-search { grid-column: auto !important; }
+  .product-grid { grid-template-columns: minmax(0, 1fr) !important; }
+  .product-card { grid-template-columns: 58px minmax(0, 1fr) !important; gap: 9px; padding: 10px; }
+  .product-photo { width: 58px; height: 58px; }
+  .product-actions { min-width: 0; flex-wrap: wrap; }
+  .stock-line { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .category-row { min-width: 0; }
+  .category-tools { min-width: 0; width: 100%; flex-wrap: wrap; }
+  .category-tools select { width: auto; min-width: 0; flex: 1 1 120px; }
+  .category-tools button { flex: 0 0 auto; }
+  .user-card { min-width: 0; }
+  .user-settings { flex-wrap: wrap; }
+  .user-settings select { max-width: 100%; }
+  .buy-row { min-width: 0; flex-wrap: wrap; }
+  .buy-product { min-width: 0; overflow-wrap: anywhere; }
+  .buy-suggest { white-space: normal; }
+  .move-choice { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .move-option { min-width: 0; }
+  .qty-control { min-width: 0; }
+  .qty-control input { width: 100%; }
+  .dashboard-alert-row { min-width: 0; }
+  .dashboard-alert-name { min-width: 0; }
+  .admin-accordion { padding: 13px !important; }
+  .admin-accordion > summary { font-size: 16px; }
+}
+@media (max-width: 380px) {
+  main { padding-left: 7px !important; padding-right: 7px !important; }
+  .card { padding: 11px !important; }
+  #app > nav { gap: 3px !important; padding: 4px !important; }
+  #app > nav button { font-size: 11px !important; padding: 6px 3px !important; }
+  .product-card { grid-template-columns: 48px minmax(0, 1fr) !important; }
+  .product-photo { width: 48px; height: 48px; }
+  .stock-metric { padding: 6px; }
+  .stock-metric > strong { font-size: 16px; }
+}
+</style>
+
 </head><body>
 <header><div class="brand-head"><img class="brand-icon" src="./app-icon.svg" alt=""><div><h1>SCORTE CHINELLATO MANAGER</h1><small>Inventario condiviso</small></div></div><div id="userbar" class="hidden userbar"><span id="who"></span><button type="button" class="settings-trigger" id="settingsToggle" aria-label="Impostazioni" title="Impostazioni">⚙</button><button type="button" class="settings-trigger" id="assistantToggle" aria-label="Assistente scorte" title="Assistente scorte">✨</button><button class="alt" id="logout">Esci</button><div id="settingsPanel" class="settings-panel hidden"><label for="themeSelect">Colore applicazione</label><select id="themeSelect" aria-label="Scegli colore applicazione"><option value="verde">Verde</option><option value="blu">Blu</option><option value="viola">Viola</option><option value="arancio">Arancio</option><option value="rosa">Rosa</option></select></div></div></header>
 <div id="assistantModal" class="assistant-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="assistantTitle"><div class="assistant-box"><div class="assistant-head"><div><div class="eyebrow">ASSISTENTE MAGAZZINO</div><h2 id="assistantTitle">✨ Scorte Chinellato</h2></div><button type="button" class="alt" id="assistantClose">✕</button></div><div id="assistantLog" class="assistant-log" aria-live="polite"><div class="assistant-bubble bot">Ciao! Posso aiutarti a consultare le scorte, i prodotti e i movimenti. Puoi scrivere oppure usare il microfono. Prova: «Quanto sugo abbiamo?»</div></div><form id="assistantForm"><div class="assistant-controls"><input id="assistantInput" autocomplete="off" placeholder="Scrivi una domanda sulle scorte…"><button type="submit">Invia</button><button type="button" class="alt" id="assistantMic">🎤</button><button type="button" class="alt" id="assistantSpeak">🔊</button></div></form><p class="assistant-hint" id="assistantHint">Risposte basate sui dati del magazzino caricati dall'app. Nessun servizio AI a pagamento.</p></div></div><main>
