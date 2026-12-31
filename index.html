@@ -659,6 +659,39 @@ button:active{transform:translateY(0) scale(.98)}
 }
 </style>
 
+
+<style id="mobile-left-align-and-readable-menu">
+@media (max-width: 640px) {
+  /* Voci del menu: allineate a sinistra e leggermente più leggibili */
+  #app > nav button {
+    justify-content: flex-start !important;
+    text-align: left !important;
+    padding-left: 12px !important;
+    font-size: 13px !important;
+    line-height: 1.35 !important;
+    min-height: 42px !important;
+  }
+  /* Pulsanti e controlli allineati a sinistra */
+  #app button,
+  header .userbar button {
+    text-align: left;
+  }
+  #app > nav button.active {
+    text-align: left !important;
+  }
+  /* Titoli e righe delle sezioni senza centrature forzate */
+  #app .card,
+  #app .tab,
+  #app .row,
+  #app .row > div {
+    text-align: left;
+  }
+  #app .row button {
+    align-self: flex-start;
+  }
+}
+</style>
+
 </head><body>
 <header><div class="brand-head"><img class="brand-icon" src="./app-icon.svg" alt=""><div><h1>SCORTE CHINELLATO MANAGER</h1><small>Inventario condiviso</small></div></div><div id="userbar" class="hidden userbar"><span id="who"></span><button type="button" class="settings-trigger" id="settingsToggle" aria-label="Impostazioni" title="Impostazioni">⚙</button><button type="button" class="settings-trigger" id="assistantToggle" aria-label="Assistente scorte" title="Assistente scorte">✨</button><button class="alt" id="logout">Esci</button><div id="settingsPanel" class="settings-panel hidden"><label for="themeSelect">Colore applicazione</label><select id="themeSelect" aria-label="Scegli colore applicazione"><option value="verde">Verde</option><option value="blu">Blu</option><option value="viola">Viola</option><option value="arancio">Arancio</option><option value="rosa">Rosa</option></select></div></div></header>
 <div id="assistantModal" class="assistant-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="assistantTitle"><div class="assistant-box"><div class="assistant-head"><div><div class="eyebrow">ASSISTENTE MAGAZZINO</div><h2 id="assistantTitle">✨ Scorte Chinellato</h2></div><button type="button" class="alt" id="assistantClose">✕</button></div><div id="assistantLog" class="assistant-log" aria-live="polite"><div class="assistant-bubble bot">Ciao! Posso aiutarti a consultare le scorte, i prodotti e i movimenti. Puoi scrivere oppure usare il microfono. Prova: «Quanto sugo abbiamo?»</div></div><form id="assistantForm"><div class="assistant-controls"><input id="assistantInput" autocomplete="off" placeholder="Scrivi una domanda sulle scorte…"><button type="submit">Invia</button><button type="button" class="alt" id="assistantMic">🎤</button><button type="button" class="alt" id="assistantSpeak">🔊</button></div></form><p class="assistant-hint" id="assistantHint">Risposte basate sui dati del magazzino caricati dall'app. Nessun servizio AI a pagamento.</p></div></div><main>
